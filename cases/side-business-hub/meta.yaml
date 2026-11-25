@@ -1,0 +1,57 @@
+schema_version: 1
+id: side-business-hub
+title: 副業の画面を台帳から作り、食い違いを道具で止める
+status: captured
+publication: draft
+category: information-organization
+tags:
+- claude
+- artifact
+- dashboard
+- single-source
+summary: 副業の続く5つの画面を、4つの台帳を正本にした1つの画面（6つのタブ）にまとめた。同じ事実は1つの台帳にだけ書き、AIが作った道具が台帳を点検して、食い違いがあれば画面を作らずに止まる。
+human_roles:
+- 画面を見て、分かりにくい所・違う所を伝える
+- 画面をまとめる計画と、直し案を承認する
+- 出品・公開・投稿・登録を決める
+ai_roles:
+- 各施策の置き場（作業の記録・やることの一覧）を読み、画面に出す要点だけを台帳に写す
+- 台帳を点検して画面を作る道具と、画面のひな形を作る・直す
+- 道具を流して画面（アーティファクト）に出す
+- 本人の指摘を受けて画面全体を読み直し、直し案をまとめる
+verification:
+  checked_on: '2026-11-25'
+  confirmed:
+  - 非公開の画面の仕様・判断の記録・作業メモ・道具と試験を読み、仕組みを一般化して記載
+  - 2026-11-24に、5つの画面を1つにまとめる計画を本人が承認し、最初の2つのタブを見て了承したことを判断の記録と確認待ちの記録で確認
+  - 2026-11-25に、5つのタブへの本人の指摘を受けて直し案34件をまとめ、本人が了承し、6つのタブの形に直して出し直したことを判断の記録と確認待ちの記録で確認
+  - 2026-11-25に、道具の点検が本物の台帳で通ること（止める物0件）と、道具の回帰テストが全件通ることを確認
+  user_reported:
+  - 画面は1つにまとめ、タブで分ける。見たい物が増えたら、その画面にタブを足すか今あるタブに入れる（本人の決定）
+  - 作った物のリンクを1か所にまとめたい（本人の要望）
+  unconfirmed:
+  - 6つのタブの形を本人が見た感想（2026-11-25時点で未回答）
+  - 台帳を今に合わせる作業が続くか・食い違いが減ったか
+  - 時間の節約などの効果
+evidence:
+- type: procedure-document
+  description: 非公開の画面の仕様・判断の記録・作業メモを読み、仕組みを一般化して記載。お金の数字・アカウント名・メールアドレス・商品名・アプリ名・画面のURLは掲載しない。
+- type: test-run
+  description: 道具に回帰テストがある（本物の台帳は読むだけで写しで試し、止めるべき台帳で止まり、ひな形が書き換わらないことを見る）。2026-11-25に全件が通ることを確認。
+outcomes:
+  measured: false
+  notes: 始めて2日。効果は未測定
+visual:
+  cover: cover.png
+  kind: conceptual-diagram
+  language: ja
+  explanation: null
+  explanation_source: null
+  source: cases/side-business-hub/figure.py
+  extra: []
+links:
+  related_case: ../dev-dashboard-hub/
+platforms:
+- Claude Code
+modes:
+- work
