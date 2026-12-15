@@ -1,0 +1,152 @@
+/* figkit.py と同じ配色。概念図は 1 CSS px = PNG の 2 px。 */
+:root {
+  --ink: #243342;
+  --teal: #237b72;
+  --blue: #5679a8;
+  --amber: #bb7833;
+  --paper: #faf9f5;
+  --line: #cbd4d8;
+  --gray: #6f7479;
+  --note: #fff4d2;
+  --faint: #d3b48f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 500 12.5px/1.42 "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif;
+}
+main { position: relative; width: max-content; }
+svg, img { display: block; }
+.art, .trigger { display: inline-flex; align-items: center; justify-content: center; gap: .75em; }
+.tile {
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+}
+.tile > * { grid-area: 1 / 1; }
+.tile svg { width: 100%; height: 100%; }
+.tile img { width: calc(var(--tile) * .56); height: auto; }
+.person { width: auto; height: 76px; fill: var(--ink); }
+.phone { width: auto; height: 72px; }
+.funnel { width: auto; height: var(--tile); }
+.trigger { color: var(--blue); gap: .5em; white-space: nowrap; font-size: 12px; }
+.clock { height: 2.17em; width: auto; }
+.arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* 入力は短い列を右詰めにし、合流直前の絵を縦にそろえる。 */
+.cover {
+  --tile: 66px;
+  width: 720px;
+  padding: 28px 30px;
+  display: grid;
+  grid-template-columns: max-content 2fr max-content 3fr max-content;
+  align-items: center;
+  text-align: center;
+}
+.inputs, .outputs, .chain {
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  row-gap: 36px;
+}
+.inputs { grid-template-columns: repeat(var(--depth), max-content); column-gap: 56px; }
+.chain {
+  grid-template-columns: subgrid;
+  grid-column: span var(--length) / -1;
+  justify-self: stretch;
+}
+.agent { grid-column: 3; }
+.agent:has(.trigger) { margin-block: 34px; }
+.outputs { grid-column: 5; }
+.node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 120px;
+}
+.node .trigger { position: absolute; bottom: calc(100% + 8px); }
+.verb { font-size: 12px; color: var(--gray); margin-top: -6px; }
+.edge-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  color: var(--teal);
+  font-size: 11.5px;
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* 手順の流れ図。担当ごとの枠と作業の箱。分類は箱の下の同じ段に置く。 */
+.flow {
+  --tile: 52px;
+  width: 1000px;
+  padding: 40px 48px;
+  font-size: 22px;
+  line-height: 1.5;
+}
+.flow section {
+  padding: 24px 32px 32px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+}
+.flow h2, .action, .delivery {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.flow h2 { margin: 0 0 18px; font-size: 26px; }
+.flow .person { height: 46px; }
+.flow .phone { height: 96px; }
+.flow .funnel { height: 44px; }
+.flow .trigger { font-weight: 500; font-size: 20px; margin-left: auto; }
+.action, .delivery {
+  background: white;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  justify-content: center;
+  padding: 18px 24px;
+  text-align: center;
+}
+.action .tile { --tile: 56px; }
+.flow p, .flow dl, .flow dd { margin: 0; }
+.flow .detail { font-size: 20px; margin-top: 12px; text-align: center; }
+.results {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  padding: 24px 0;
+  text-align: center;
+}
+.results > div { padding: 0 12px; }
+.results > div + div { border-left: 2px solid var(--line); }
+.results dt { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+.results dd { font-size: 20px; }
+.delivery { gap: 26px; text-align: left; }
+.delivery strong { font-size: 25px; }
+.delivery p { margin-top: 4px; font-size: 20px; }
+.transfer {
+  color: var(--teal);
+  font-size: 20px;
+  min-height: 68px;
+  padding: 16px 0 16px calc(50% + 20px);
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.flow .arrows { stroke-width: 3; }

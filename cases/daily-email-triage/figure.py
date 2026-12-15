@@ -1,4 +1,5 @@
 """このケースの cover.png を生成する。他ケースの画像には触れない。
+cover.html に移した（試作中）
 手順の流れ図 flow.png は flow.html から描く（描き方は flow.html の先頭）。
 
     python cases/daily-email-triage/figure.py --font /absolute/path/日本語フォント

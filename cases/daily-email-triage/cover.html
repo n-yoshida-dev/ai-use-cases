@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>毎朝のメール仕分け</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/daily-email-triage/cover.html cases/daily-email-triage/cover.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="cover" aria-label="Gmail の新着メールをフィルタと ChatGPT で仕分け、本人のスマホに報告する流れ">
+    <div class="inputs">
+      <div class="chain">
+        <div data-logo="gmail" data-out="新着メール">Gmail</div>
+        <div data-icon="funnel" data-verb="広告などは既読で保管" data-out="残ったメール">フィルタ</div>
+      </div>
+      <div class="chain">
+        <div data-logo="github" data-out="判定基準">手順書</div>
+      </div>
+    </div>
+
+    <div class="agent" data-logo="openai" data-trigger="毎朝6時" data-verb="読んで仕分け">ChatGPT</div>
+
+    <div class="outputs">
+      <div data-logo="todoist" data-in="要対応のタスク">Todoist</div>
+      <div data-logo="gmail" data-in="仕分けラベル">Gmail</div>
+      <div data-icon="phone person" data-in="朝の報告">本人</div>
+    </div>
+  </main>
+</body>
+</html>
