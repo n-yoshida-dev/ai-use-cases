@@ -150,3 +150,136 @@ svg, img { display: block; }
   overflow-wrap: anywhere;
 }
 .flow .arrows { stroke-width: 3; }
+
+/* 一列の流れ。名前と動作の分をどの札にも確保し、高さの違う絵の中心をそろえる。 */
+.cover > .chain {
+  --tile: 76px;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.cover > .chain > .node {
+  display: grid;
+  grid-template-rows: auto 1lh 1lh;
+  justify-items: center;
+  gap: 0;
+  flex: none;
+  max-width: none;
+}
+.cover > .chain .node > .art { margin-bottom: 6px; }
+.cover > .chain .verb { margin: 0; font-size: 13px; }
+.cover:has(> .chain) .edge-label { font-size: 13px; white-space: nowrap; }
+.plugin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--tile) * .06);
+  width: calc(var(--tile) * 1.8);
+  height: var(--tile);
+  color: var(--gray);
+  font-size: calc(var(--tile) * .3);
+  font-weight: 500;
+  border: 1.5px solid var(--line);
+  border-radius: calc(var(--tile) * .16);
+  background: white;
+}
+.plugin img { width: calc(var(--tile) * .52); height: auto; }
+
+.cover:has(.screen) {
+  grid-template-columns: max-content 1fr max-content 1fr max-content;
+}
+/* 同じ画面の前後を左右に並べ、手順書などの入力は左下に置く。 */
+.cover.paired { row-gap: 28px; }
+.paired .inputs { display: contents; }
+.paired .chain { grid-column: 1; }
+.paired .agent, .paired .outputs { grid-row: 1; }
+.paired .agent { margin-bottom: 0; }
+
+/* 画面全体が線の接続先。中のロゴ・絵は見出しや行に合わせる。 */
+.node:has(> .screen) { max-width: none; }
+.screen {
+  display: grid;
+  justify-content: stretch;
+  gap: 10px;
+  padding: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  font-size: 14px;
+}
+.screen .art { display: flex; }
+.screen > [data-logo] { display: flex; align-items: center; gap: .55em; }
+.screen .tile { --tile: 1.4em; }
+.screen .tile svg { display: none; }
+.screen .tile img { width: 100%; }
+.inbox { width: 200px; }
+.papers { height: 86px; }
+.checklist { height: 48px; }
+.flag { height: 28px; }
+.task-tags { display: flex; align-items: center; justify-content: space-between; }
+.task-tags > strong {
+  padding: 3px 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
+  color: var(--teal);
+  white-space: nowrap;
+}
+
+.ranking { width: 108px; }
+.balance { width: 204px; }
+.offer { height: var(--tile); }
+.flow .offer { height: 86px; }
+.folder, .book { height: calc(var(--tile) * .8); }
+.lines { width: 36px; }
+.sheet { gap: 8px; padding: 9px; border-radius: 5px; }
+.art > [data-icon] { display: flex; justify-content: center; }
+.periods, .choices {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 8px;
+  color: var(--teal);
+  font-size: 16px;
+  font-weight: 700;
+}
+.periods > span { flex: 1; text-align: center; }
+.periods > span::after {
+  content: "";
+  display: block;
+  margin-top: 5px;
+  height: .9em;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+}
+.choices { color: var(--ink); font-size: inherit; }
+.choices > span {
+  padding: 3px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 1em;
+}
+.questions {
+  list-style: none;
+  padding: 6px 0 0;
+  margin: 0;
+  border-top: 1.5px solid var(--line);
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.9;
+}
+.questions strong { color: var(--teal); }
+.questions b { margin-left: .5em; font-size: 1.25em; }
+
+.flow :is(.action, .detail) + .action { margin-top: 16px; }
+
+/* 担当が何度も交代する手順は、担当と作業を同じ段に置く。 */
+.steps section {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  grid-template-columns: 240px 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+}
+.steps h2 { margin: 0; }
+.steps .transfer { padding-block: 12px; min-height: 56px; }

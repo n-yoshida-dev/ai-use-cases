@@ -1,4 +1,5 @@
 """このケースの概念図だけを再生成。Python 3 / Pillow / 日本語フォント。
+cover.html に移した（試作中）
 python cases/daily-todoist-triage/figure.py --font /path/to/JapaneseFont.ttf
 例：python3 cases/daily-todoist-triage/figure.py --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
 部品は scripts/figkit.py。他ケースの画像には触れない。

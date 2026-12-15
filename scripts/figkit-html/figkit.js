@@ -38,18 +38,77 @@
       <path d="M26 26V12M26 26h11" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
       <circle cx="26" cy="26" r="4" fill="var(--ink)"/>
     </svg>`,
+    papers: `<svg class="papers" viewBox="0 0 160 86" fill="white" stroke="var(--gray)" stroke-width="1.6">
+      <rect x="15" y="2" width="86" height="55" rx="6"/>
+      <path d="M28 16h60M28 29h48M28 42h42" stroke="var(--line)" stroke-width="3"/>
+      <rect x="59" y="29" width="86" height="55" rx="6"/>
+      <path d="M72 43h60M72 56h47M72 69h56" stroke="var(--line)" stroke-width="3"/>
+    </svg>`,
+    checklist: `<svg class="checklist" viewBox="0 0 166 48" fill="none" stroke="var(--ink)" stroke-width="2">
+      <rect x="2" y="4" width="15" height="15" rx="3"/>
+      <rect x="2" y="29" width="15" height="15" rx="3"/>
+      <path d="M29 12h130M29 37h105" stroke="var(--line)" stroke-width="4"/>
+    </svg>`,
+    flag: `<svg class="flag" viewBox="0 0 26 30">
+      <path d="M3 2H25L19 10L25 18H3Z" fill="var(--teal)"/>
+      <path d="M3 1V29" stroke="var(--ink)" stroke-width="2.5"/>
+    </svg>`,
+    ranking: `<svg class="ranking" viewBox="0 0 108 64" fill="none">
+      <g stroke="var(--gray)" stroke-width="1.5">
+        <rect x="1" y="2" width="16" height="14" rx="3"/>
+        <rect x="1" y="25" width="16" height="14" rx="3"/>
+        <rect x="1" y="48" width="16" height="14" rx="3"/>
+      </g>
+      <path d="M24 9h21M24 32h21M24 55h21" stroke="var(--line)" stroke-width="3"/>
+      <path d="M55 9h49M55 32h33M55 55h17" stroke="var(--teal)" stroke-width="8" stroke-linecap="round"/>
+    </svg>`,
+    balance: `<svg class="balance" viewBox="0 0 204 64" fill="none">
+      <path d="M2 60H202" stroke="var(--line)" stroke-width="2"/>
+      <path d="M2 42H18V30H34V18H50V6H58V49H68V37H84V25H100V13H112V52H118V40H134V28H150V16H166V4H178V38H186V26H202"
+            stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+      <g fill="var(--teal)">
+        <circle cx="58" cy="6" r="4"/><circle cx="112" cy="13" r="4"/><circle cx="178" cy="4" r="4"/>
+      </g>
+    </svg>`,
+    offer: `<svg class="offer" viewBox="0 0 86 78" fill="white" stroke="var(--teal)" stroke-width="2" stroke-linejoin="round">
+      <path d="M12 2H74Q84 2 84 12V54Q84 64 74 64H39L23 76V64H12Q2 64 2 54V12Q2 2 12 2Z"/>
+      <rect x="14" y="24" width="13" height="13" rx="3"/>
+      <rect x="14" y="44" width="13" height="13" rx="3"/>
+      <path d="M14 14h57M35 30h36M35 50h26" stroke="var(--line)" stroke-width="3.5"/>
+    </svg>`,
+    folder: `<svg class="folder" viewBox="0 0 82 66" fill="white" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round">
+      <path d="M2 60V6Q2 2 6 2H31L40 12H76Q80 12 80 16V60Z"/>
+      <path d="M11 31V16H57L68 27V31" stroke="var(--gray)"/>
+      <path d="M2 26H80V59Q80 64 75 64H7Q2 64 2 59Z"/>
+    </svg>`,
+    book: `<svg class="book" viewBox="0 0 86 68" fill="white" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round">
+      <path d="M43 9Q24 -1 2 5V60Q24 55 43 66Q62 55 84 60V5Q62 -1 43 9V66"/>
+      <path d="M12 18l21 2M12 28l21 2M12 38l13 1M53 20l21 -2M53 30l21 -2M53 40l15 -1"
+            stroke="var(--line)" stroke-width="3"/>
+    </svg>`,
+    lines: `<svg class="lines" viewBox="0 0 36 22" stroke="var(--line)" stroke-width="3">
+      <path d="M0 2h36M0 11h36M0 20h24"/>
+    </svg>`,
   };
 
-  function art({ logo, icon }) {
+  function logoImage(name) {
+    const img = new Image();
+    img.alt = "";
+    img.src = new URL(`${name}.png`, logos);
+    return img;
+  }
+
+  function art({ logo, plugin, icon }) {
     const el = span("art");
     el.setAttribute("aria-hidden", "true");
-    if (logo) {
+    if (plugin) {
+      const tile = span("plugin");
+      tile.append(logoImage(logo), "×", logoImage(plugin));
+      el.append(tile);
+    } else if (logo) {
       const tile = span("tile");
       tile.innerHTML = shapes.tile;
-      const img = new Image();
-      img.alt = "";
-      img.src = new URL(`${logo}.png`, logos);
-      tile.append(img);
+      tile.append(logoImage(logo));
       el.append(tile);
     } else {
       for (const name of icon.split(" ")) {
@@ -61,11 +120,13 @@
   }
 
   // cover: 入力の各 .chain を左から読み、最後の札から .agent へ、
-  // .agent から .outputs の各札へ流す。flow: section の間だけを結ぶ。
+  // .agent から .outputs の各札へ流す。直下の .chain だけなら一列で完結。
+  // flow: section の間だけを結ぶ。
   function prepare() {
     for (const el of main.querySelectorAll("[data-icon], [data-logo]")) {
       const mark = art(el.dataset);
-      if (main.classList.contains("cover")) {
+      // 画面の中にあるロゴや絵は独立した札にしない。
+      if (main.classList.contains("cover") && !el.closest(".art")) {
         el.classList.add("node");
         el.replaceChildren(mark, span("name", el.textContent.trim()));
         if (el.dataset.verb) el.append(span("verb", el.dataset.verb));
@@ -146,9 +207,14 @@
       const a = bounds(from), b = bounds(to);
       const input = to.classList.contains("agent");
       const hub = input ? b : a;
-      const y = input ? a.y : b.y;
+      let y = input ? a.y : b.y;
       const step = hub.height / count;
       const port = hub.y + (index - (count - 1) / 2) * step;
+      // 背の高い画面の側面にそのまま接続できるときは、短い折れ曲がりを作らない。
+      const other = input ? a : b;
+      if ((input ? from : to).querySelector(".screen") && Math.abs(y - port) < other.height * .4) {
+        y = port;
+      }
       const turn = Math.min((b.left - a.right) * .26, 38);
       const x = input ? b.left - turn : a.right + turn;
       let left = a.labelRight, right = b.labelLeft;
@@ -175,7 +241,7 @@
     inputs.forEach((row, i) => {
       for (const node of row.children) {
         if (node.nextElementSibling) connect(node, node.nextElementSibling, node.dataset.out);
-        else connect(node, agent, node.dataset.out, i, inputs.length);
+        else if (agent) connect(node, agent, node.dataset.out, i, inputs.length);
       }
     });
     const outputs = main.querySelectorAll(".outputs > .node");

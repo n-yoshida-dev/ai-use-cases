@@ -1,4 +1,5 @@
 """このケースの mercari.png（メルカリでお買い得を探す）を生成する。他の画像には触れない。
+mercari.html に移した（試作中）
 
 再生成：リポジトリの root で
     python3 cases/allowance-shopping-plan/mercari.py --font /absolute/path/日本語フォント

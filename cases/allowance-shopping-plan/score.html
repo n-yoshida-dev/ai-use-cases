@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>5つの質問で欲しい物の優先度を決める</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/allowance-shopping-plan/score.html cases/allowance-shopping-plan/score.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="cover" aria-label="本人が計画画面で要否と5つの質問に答え、Claude Code が Notion に反映する。「待つと損するか」だけを2倍にして合計点の高い順に並べる">
+    <div class="chain">
+      <div data-icon="person" data-out="押した答え">本人</div>
+
+      <div class="node" data-out="棚卸し結果">
+        <div class="art screen">
+          <div class="choices"><span>要る</span><span>要らない</span></div>
+          <ul class="questions">
+            <li>今困っているか</li>
+            <li>代わりはあるか</li>
+            <li>どれくらい使うか</li>
+            <li>どれだけ良くなるか</li>
+            <li><strong>待つと損するか<b>×2</b></strong></li>
+          </ul>
+        </div>
+        <span class="name">計画画面の棚卸し</span>
+      </div>
+
+      <div data-logo="claude" data-verb="Notion に反映" data-out="答えの一覧">Claude Code</div>
+
+      <div class="node">
+        <div class="art screen">
+          <strong data-logo="notion">欲しい物</strong>
+          <div data-icon="ranking"></div>
+        </div>
+        <span class="name">Notion</span>
+        <span class="verb">数式で合計し、点数順に</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

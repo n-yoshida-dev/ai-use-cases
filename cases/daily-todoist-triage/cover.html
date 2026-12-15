@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>毎朝の Todoist 整理</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/daily-todoist-triage/cover.html cases/daily-todoist-triage/cover.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="cover paired" aria-label="ChatGPT が毎朝6時に手順書を読み、同じ Todoist の Inbox に所要時間と担当のタグ、優先度を付ける流れ">
+    <div class="inputs">
+      <div class="chain">
+        <div class="node" data-out="未整理のタスク">
+          <div class="art screen inbox">
+            <strong data-logo="todoist">Todoist の Inbox</strong>
+            <div data-icon="papers"></div>
+          </div>
+        </div>
+      </div>
+      <div class="chain">
+        <div data-logo="github" data-out="整理の基準">手順書</div>
+      </div>
+    </div>
+
+    <div class="agent" data-logo="openai" data-trigger="毎朝6時" data-verb="読んで整理">ChatGPT</div>
+
+    <div class="outputs">
+      <div class="node" data-in="整理済みタスク">
+        <div class="art screen inbox">
+          <strong data-logo="todoist">Todoist の Inbox</strong>
+          <div data-icon="checklist"></div>
+          <div class="task-tags">
+            <strong>2分以内</strong>
+            <strong>本人対応</strong>
+            <span data-icon="flag" role="img" aria-label="優先度"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
