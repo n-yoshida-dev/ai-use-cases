@@ -120,7 +120,7 @@
   }
 
   // cover: 入力の各 .chain を左から読み、最後の札から .agent へ、
-  // .agent から .outputs の各札へ流す。直下の .chain だけなら一列で完結。
+  // .agent から .outputs の各札へ流す。直下の .chain はほかの段とつながない。
   // flow: section の間だけを結ぶ。
   function prepare() {
     for (const el of main.querySelectorAll("[data-icon], [data-logo]")) {
@@ -140,7 +140,7 @@
       el.append(trigger);
     }
 
-    const chains = [...main.querySelectorAll(".chain")];
+    const chains = [...main.querySelectorAll(".inputs > .chain")];
     if (chains.length) {
       const depth = Math.max(...chains.map(row => row.children.length));
       main.style.setProperty("--depth", depth);
@@ -149,11 +149,12 @@
     for (const section of main.querySelectorAll(".flow > section:not(:last-child)")) {
       section.after(span("transfer", section.dataset.out));
     }
+    for (const el of main.querySelectorAll(".flow .case[data-tone]")) el.classList.add(`tone-${el.dataset.tone}`);
   }
 
   // 描画後の実寸で検査する。誤った寸法を渡すと PNG にした時に直せない。
   function checkLayout(frame) {
-    const items = main.querySelectorAll(".node > .art, .name, .verb, .trigger, .edge-label, .action, .delivery, .transfer");
+    const items = main.querySelectorAll(".node > .art, .name, .verb, .trigger, .edge-label, .action, .delivery, .transfer, .case, .side");
     const boxes = [];
     for (const item of items) {
       const box = item.getBoundingClientRect();
@@ -236,22 +237,126 @@
       main.append(label);
     }
 
-    const agent = main.querySelector(".agent");
-    const inputs = main.querySelectorAll(".chain");
-    inputs.forEach((row, i) => {
+    function connectRow(row) {
       for (const node of row.children) {
         if (node.nextElementSibling) connect(node, node.nextElementSibling, node.dataset.out);
-        else if (agent) connect(node, agent, node.dataset.out, i, inputs.length);
       }
-    });
-    const outputs = main.querySelectorAll(".outputs > .node");
-    outputs.forEach((node, i) => connect(agent, node, node.dataset.in, i, outputs.length));
-
-    for (const link of main.querySelectorAll(".transfer")) {
-      const box = link.getBoundingClientRect();
-      arrow(`M${frame.width / 2} ${box.top - frame.top} V${box.bottom - frame.top - 2}`);
     }
+
+    main.querySelectorAll(":scope > .chain").forEach(connectRow);
+    const agent = main.querySelector(".agent");
+    const inputs = main.querySelectorAll(".inputs > .chain");
+    inputs.forEach((row, i) => {
+      connectRow(row);
+      connect(row.lastElementChild, agent, row.lastElementChild.dataset.out, i, inputs.length);
+    });
+    const outputs = main.querySelectorAll(".outputs > .node, .outputs > .chain");
+    outputs.forEach((row, i) => {
+      const chain = row.classList.contains("chain");
+      const node = chain ? row.firstElementChild : row;
+      connect(agent, node, node.dataset.in, i, outputs.length);
+      if (chain) connectRow(row);
+    });
+
+    if (main.classList.contains("flow")) drawFlow();
     checkLayout(frame);
+
+    // 手順の流れ図。作業の箱は上から下へ自動でつなぐ。分かれ道（.lanes）は直前の箱から
+    // 各枝へ分ける。枝の先は data-to で指した箱へだけ進み、data-to の無い枝はそこで終わる。
+    // 同じ箱を指す枝は箱の手前で 1 本にまとめる。横の箱（.side）は data-to で左右につなぐ。
+    function drawFlow() {
+      const STEP = ".action, .delivery, .lanes, .case";
+      const rect = el => {
+        const r = el.getBoundingClientRect();
+        return { left: r.left - frame.left, right: r.right - frame.left, top: r.top - frame.top,
+                 bottom: r.bottom - frame.top, cx: r.left - frame.left + r.width / 2, cy: r.top - frame.top + r.height / 2 };
+      };
+      const steps = parent => [...parent.children].filter(el => el.matches(STEP) && !el.classList.contains("side"));
+      const exit = el => el.classList.contains("lane") ? steps(el).at(-1) : el;
+      const entry = el => el.classList.contains("lane") ? steps(el)[0] : el;
+      const line = d => {
+        const path = document.createElementNS(arrows.namespaceURI, "path");
+        path.setAttribute("d", d);
+        arrows.append(path);
+      };
+      function down(a, b) {
+        const x = b.left < a.cx && a.cx < b.right ? a.cx : b.cx;
+        if (x === a.cx) arrow(`M${a.cx} ${a.bottom} V${b.top - 1}`);
+        else {
+          const mid = (a.bottom + b.top) / 2;
+          arrow(`M${a.cx} ${a.bottom} V${mid} H${b.cx} V${b.top - 1}`);
+        }
+        return x;
+      }
+      const landing = new Map();
+      function fork(from, lanes) {
+        const a = rect(from);
+        const tops = [...lanes.children].map(lane => rect(entry(lane)));
+        const y = (a.bottom + Math.min(...tops.map(t => t.top))) / 2;
+        line(`M${a.cx} ${a.bottom} V${y}`);
+        line(`M${Math.min(a.cx, ...tops.map(t => t.cx))} ${y} H${Math.max(a.cx, ...tops.map(t => t.cx))}`);
+        for (const t of tops) arrow(`M${t.cx} ${y} V${t.top - 1}`);
+      }
+      function chain(parent) {
+        const list = steps(parent);
+        list.forEach((el, i) => {
+          if (el.classList.contains("lanes")) {
+            if (i > 0) fork(list[i - 1], el);
+            for (const lane of el.children) chain(lane);
+          } else if (i > 0 && !list[i - 1].classList.contains("lanes") && !list[i - 1].hasAttribute("data-end")) {
+            down(rect(list[i - 1]), rect(el));
+          }
+        });
+      }
+      main.querySelectorAll(":scope > section").forEach(chain);
+
+      // data-to：同じ行き先をまとめる。
+      const groups = new Map();
+      for (const el of main.querySelectorAll("[data-to]")) {
+        for (const id of el.dataset.to.split(/\s+/)) {
+          const target = document.getElementById(id);
+          if (!target) throw new Error(`data-to の行き先がありません: ${id}`);
+          if (!groups.has(target)) groups.set(target, []);
+          groups.get(target).push(exit(el));
+        }
+      }
+      for (const [target, sources] of groups) {
+        const b = rect(entry(target));
+        const side = sources.filter(src => { const a = rect(src); return a.bottom > b.top && a.top < b.bottom; });
+        for (const src of side) {
+          const a = rect(src);
+          const y = (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2;
+          if (b.left >= a.right) arrow(`M${a.right} ${y} H${b.left - 1}`);
+          else arrow(`M${a.left} ${y} H${b.right + 1}`);
+        }
+        const below = sources.filter(src => !side.includes(src)).map(rect);
+        if (below.length === 1) landing.set(target, down(below[0], b));
+        else if (below.length > 1) {
+          const y = Math.max(...below.map(a => a.bottom)) + 28;
+          for (const a of below) line(`M${a.cx} ${a.bottom} V${y}`);
+          line(`M${Math.min(b.cx, ...below.map(a => a.cx))} ${y} H${Math.max(b.cx, ...below.map(a => a.cx))}`);
+          arrow(`M${b.cx} ${y} V${b.top - 1}`);
+          landing.set(target, b.cx);
+        }
+      }
+
+      // 担当の枠の間。枠をまたぐ data-to があるときは、その線がラベルの横を通る。
+      for (const link of main.querySelectorAll(".transfer")) {
+        const prev = link.previousElementSibling;
+        const crossing = [...prev.querySelectorAll("[data-to]")].some(el =>
+          el.dataset.to.split(/\s+/).some(id => !prev.contains(document.getElementById(id))));
+        const next = link.nextElementSibling;
+        if (crossing) {
+          const x = [...landing].find(([target]) => next.contains(target));
+          if (x) link.style.paddingLeft = `${x[1] - rect(link).left + 20}px`;
+          continue;
+        }
+        const first = steps(next)[0];
+        const x = first ? rect(first).cx : frame.width / 2;
+        const box = rect(link);
+        arrow(`M${x} ${box.top} V${box.bottom - 2}`);
+      }
+    }
     root.dataset.figureSize = `${Math.ceil(frame.width)},${Math.ceil(frame.height)}`;
   }
 

@@ -11,31 +11,26 @@
 </head>
 <body>
   <main class="flow" aria-label="Claude Code が値段の履歴、セール日程、お小遣いから買う時期を計算し、本人が計画画面で買う順を決める流れ">
-    <section data-out="買う物と時期">
+    <section class="has-side" data-out="買う物と時期">
       <h2 data-logo="claude">Claude Code</h2>
-      <div class="action" data-logo="notion">Notion の欲しい物を点数の高い順に並べる</div>
-      <div class="action" data-logo="keepa">Keepa の価格履歴で、商品ごとに値下がりしたセールを調べる</div>
-      <div class="action" data-logo="amazon">
-        <div>
-          Amazon のセール日程と、お金がたまる月を照らし合わせる
-          <p class="detail">お金がたまる月は、今あるお小遣いと毎月の積立から計算する</p>
+      <div class="action" data-logo="notion"><div>欲しい物を点数の高い順に並べる<small>使うのに要る物を先に、比べている候補は 1 つに、<br>登録から 30 日は並べない</small></div></div>
+      <div class="action" data-logo="keepa">値段の履歴から、<br>下がるセールを調べる</div>
+      <div class="action" data-logo="amazon">セールの日程と合わせる</div>
+      <div class="action" id="months">今あるお小遣いと毎月の積立で、<br>買える月を出す</div>
+      <div class="side" data-to="months"><strong data-icon="person">今ある額</strong><p>本人が画面で記録する</p></div>
+      <div class="lanes">
+        <div class="lane" data-to="plan">
+          <div class="case" data-tone="amber"><strong>セールで下がる</strong><span>近いセールまで待つ</span></div>
+        </div>
+        <div class="lane" data-to="plan">
+          <div class="case"><strong>それ以外</strong><span>お金がたまった月に買う</span></div>
         </div>
       </div>
-      <dl class="results">
-        <div>
-          <dt>値下がりが見込めるセールが近い</dt>
-          <dd>そのセールまで待つ</dd>
-        </div>
-        <div>
-          <dt>それ以外</dt>
-          <dd>お金がたまった月に買う計画にする</dd>
-        </div>
-      </dl>
     </section>
 
     <section>
       <h2 data-icon="person">本人</h2>
-      <div class="delivery">
+      <div class="delivery" id="plan">
         <div class="art screen">
           <div data-icon="balance"></div>
           <div class="periods">

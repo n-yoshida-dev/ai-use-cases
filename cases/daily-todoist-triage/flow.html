@@ -11,43 +11,31 @@
 </head>
 <body>
   <main class="flow" aria-label="ChatGPT が Todoist の Inbox を整理し、今すぐ始められるタスクから今日の候補を選んで本人に知らせる流れ">
-    <section data-out="朝の報告">
+    <section class="has-side" data-out="朝の報告">
       <h2 data-logo="openai" data-trigger="毎朝6時">ChatGPT</h2>
-      <div class="action" data-logo="github">
-        <div>
-          GitHub の手順書で整理の基準を確認する
-          <p class="detail">読めない日は整理せず「未実行」と報告する</p>
+      <div class="action" data-logo="github" data-to="unread">手順書で整理の基準を読む</div>
+      <div class="side case" id="unread" data-tone="gray"><strong>読めない日</strong><span>整理せず「未実行」と報告</span></div>
+      <div class="action" id="classify" data-logo="todoist">Inbox のタスクを分類し、<br>担当のタグを付ける</div>
+      <div class="side" data-to="classify"><strong data-logo="gmail">先にメール仕分け</strong><p>要対応のタスクも入る</p></div>
+      <div class="lanes">
+        <div class="lane" data-to="recheck">
+          <div class="case" data-tone="blue"><strong>今すぐ始められる</strong><span>所要時間のタグを 1 つ<br>重要なら P1・P2</span></div>
+          <div class="action"><div>今日の候補を 1〜3 件選ぶ<small>日付が無ければ今日の日付</small></div></div>
+        </div>
+        <div class="lane" data-to="recheck">
+          <div class="case" data-tone="gray"><strong>まだ始められない</strong><span>時間のタグなし・P4</span><small>今日の候補にしない</small></div>
         </div>
       </div>
-      <div class="action" data-logo="todoist">
-        <div>
-          Todoist の Inbox を整理し、担当のタグを付ける
-          <p class="detail">先にメールの仕分けで登録したタスクも含める</p>
-        </div>
-      </div>
-      <dl class="results">
-        <div>
-          <dt>今すぐ始められる</dt>
-          <dd>所要時間のタグを1つ付ける<br>重要なら P1（急ぎ）か P2</dd>
-        </div>
-        <div>
-          <dt>まだ始められない</dt>
-          <dd>時間のタグは付けず、P4 にする<br>今日の候補から外す</dd>
-        </div>
-      </dl>
-      <div class="action">
-        <div>
-          <strong>今すぐ始められるタスクから、今日の候補を1〜3件選ぶ</strong>
-          <p class="detail">日付がない候補だけに、AI の提案として今日の日付を付ける</p>
-        </div>
-      </div>
-      <p class="detail">更新後に Inbox を読み直し、日付・親子関係・タグを確認する</p>
+      <div class="action" id="recheck">読み直して、日付・親子関係・<br>タグが残っているか確かめる</div>
     </section>
 
     <section>
       <h2 data-icon="person">本人</h2>
       <div class="delivery" data-icon="phone">
-        <strong>スマホで今日の候補とやる順番を確認する</strong>
+        <div>
+          <strong>毎朝スマホに通知</strong>
+          <p>今日の候補とやる順番が届く</p>
+        </div>
       </div>
     </section>
   </main>

@@ -11,35 +11,32 @@
 </head>
 <body>
   <main class="flow" aria-label="メールの受信から毎朝の通知まで">
-    <section data-out="残った未読メール">
+    <section class="has-side" data-out="残った未読メール">
       <h2 data-logo="gmail">Gmail のフィルタ</h2>
-      <div class="action" data-icon="funnel">新着メールをルールで振り分ける</div>
-      <p class="detail">広告や配達完了の連絡は、既読にしてラベルを付け、受信トレイから外す</p>
+      <div class="action" data-icon="funnel" data-to="noise">新着メールをルールで振り分ける</div>
+      <div class="side case" id="noise" data-tone="gray"><strong>不要と分かるメール</strong><small>広告・配達完了の連絡など</small><span>既読にしてラベルを付け、<br>受信トレイから外す</span></div>
     </section>
 
     <section data-out="朝の報告">
       <h2 data-logo="openai" data-trigger="毎朝6時">ChatGPT</h2>
       <div class="action">手順書の基準に沿って、直近1日の未読メールを仕分ける</div>
-      <dl class="results">
-        <div>
-          <dt>要対応</dt>
-          <dd>ラベルを付けて<br>Todoist にタスクを登録</dd>
+      <div class="lanes">
+        <div class="lane" data-to="notice">
+          <div class="case" data-tone="red"><strong>要対応</strong><span>ラベルを付ける</span></div>
+          <div class="action" data-logo="todoist">Todoist に登録</div>
         </div>
-        <div>
-          <dt>要確認</dt>
-          <dd>ラベルだけを付ける</dd>
+        <div class="lane" data-to="notice">
+          <div class="case" data-tone="amber"><strong>要確認</strong><span>ラベルだけ付ける</span></div>
         </div>
-        <div>
-          <dt>不要</dt>
-          <dd>ラベルは付けずに<br>受信トレイに残す</dd>
+        <div class="lane">
+          <div class="case" data-tone="gray"><strong>不要</strong><span>何もしない</span><small>受信トレイに残す</small></div>
         </div>
-      </dl>
-      <div class="action" data-logo="todoist">Todoist の Inbox を整理し、今日の候補を選ぶ</div>
+      </div>
     </section>
 
     <section>
       <h2 data-icon="person">本人</h2>
-      <div class="delivery" data-icon="phone">
+      <div class="delivery" id="notice" data-icon="phone">
         <div>
           <strong>0件の日もスマホに通知が届く</strong>
           <p>報告の1行目でメールの件数を確認する</p>

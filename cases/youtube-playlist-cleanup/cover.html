@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>YouTube のマイリスト整理を任せる</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/youtube-playlist-cleanup/cover.html cases/youtube-playlist-cleanup/cover.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="cover" aria-label="本人が残す基準と整理方針を決め、ChatGPT が YouTube のマイリストを確認して分類し、許可した範囲だけで画面を操作する">
+    <div class="inputs">
+      <div class="chain">
+        <div data-logo="youtube" data-out="増えたマイリスト">YouTube</div>
+      </div>
+      <div class="chain">
+        <div data-icon="person" data-out="残す基準と整理方針">本人</div>
+      </div>
+    </div>
+
+    <div class="agent" data-logo="openai" data-verb="確認して分類する">ChatGPT Work</div>
+
+    <div class="outputs">
+      <div class="node" data-in="許可した範囲の操作">
+        <div class="art screen">
+          <strong data-logo="youtube">YouTube</strong>
+          <svg width="144" height="82" viewBox="0 0 144 82" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="112" height="68" rx="8" stroke="var(--gray)" stroke-width="2"/>
+            <path d="M20 19H62M20 35H62M20 51H48" stroke="var(--line)" stroke-width="5"/>
+            <path d="M75 18L99 34L75 50Z" fill="var(--ink)"/>
+            <path d="M103 38L138 61L122 64L115 79Z" fill="white" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+          <strong>マイリスト</strong>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

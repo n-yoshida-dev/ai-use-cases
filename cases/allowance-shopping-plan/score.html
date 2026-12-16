@@ -12,23 +12,23 @@
 <body>
   <main class="cover" aria-label="本人が計画画面で要否と5つの質問に答え、Claude Code が Notion に反映する。「待つと損するか」だけを2倍にして合計点の高い順に並べる">
     <div class="chain">
-      <div data-icon="person" data-out="押した答え">本人</div>
+      <div data-icon="person" data-out="答え">本人</div>
 
       <div class="node" data-out="棚卸し結果">
         <div class="art screen">
           <div class="choices"><span>要る</span><span>要らない</span></div>
           <ul class="questions">
-            <li>今困っているか</li>
-            <li>代わりはあるか</li>
-            <li>どれくらい使うか</li>
-            <li>どれだけ良くなるか</li>
-            <li><strong>待つと損するか<b>×2</b></strong></li>
+            <li>今困っているか<i class="dots"><s></s><s></s><s class="on"></s></i></li>
+            <li>代わりはあるか<i class="dots"><s></s><s class="on"></s><s></s></i></li>
+            <li>どれくらい使うか<i class="dots"><s></s><s></s><s class="on"></s></i></li>
+            <li>どれだけ良くなるか<i class="dots"><s></s><s class="on"></s><s></s></i></li>
+            <li><strong>待つと損するか<b>×2</b></strong><i class="dots"><s></s><s></s><s class="on"></s></i></li>
           </ul>
         </div>
         <span class="name">計画画面の棚卸し</span>
       </div>
 
-      <div data-logo="claude" data-verb="Notion に反映" data-out="答えの一覧">Claude Code</div>
+      <div data-logo="claude" data-verb="Notion に反映" data-out="一覧">Claude Code</div>
 
       <div class="node">
         <div class="art screen">

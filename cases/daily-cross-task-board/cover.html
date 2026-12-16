@@ -26,14 +26,17 @@
     <div class="agent" data-logo="claude" data-verb="優先度順に並べる">Claude Code</div>
 
     <div class="outputs">
-      <div class="node" data-in="今日と明日の時間割">
-        <div class="art screen">
-          <div class="task-tags"><strong>朝・夜</strong>時刻で区切る</div>
-          <div data-icon="checklist"></div>
-          <div class="task-tags"><strong>平日の日中</strong>所要時間</div>
-          <div data-icon="checklist"></div>
+      <div class="chain" style="gap: 96px">
+        <div class="node" data-in="今日と明日の時間割" data-out="時間割">
+          <div class="art screen">
+            <div class="task-tags"><strong>朝・夜</strong>時刻で区切る</div>
+            <div data-icon="checklist"></div>
+            <div class="task-tags"><strong>平日の日中</strong>所要時間</div>
+            <div data-icon="checklist"></div>
+          </div>
+          <span class="name">横断タスクボード</span>
         </div>
-        <span class="name">横断タスクボード</span>
+        <div data-icon="person" data-verb="見て進める">本人</div>
       </div>
     </div>
   </main>

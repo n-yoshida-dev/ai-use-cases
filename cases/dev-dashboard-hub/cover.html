@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>開発の状態を1画面で見る</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/dev-dashboard-hub/cover.html cases/dev-dashboard-hub/cover.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+  <style>
+    .node:has(> .dashboard) { max-width: none; }
+    .dashboard { gap: 20px; }
+    .dashboard > [data-icon] { display: grid; gap: 6px; }
+    .dashboard .screen { justify-items: center; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="cover" aria-label="Claude Code がリポジトリごとにプログラムと画面を作る。常に動くプログラムが30分ごとに各リポジトリと GitHub の記録を集め、本人は1画面で見る">
+    <div class="chain">
+      <div data-icon="book" data-out="手順">手順書</div>
+      <div data-logo="claude" data-verb="リポジトリごとに作る">Claude Code</div>
+      <div data-icon="folder">プログラムと画面</div>
+    </div>
+
+    <div class="inputs">
+      <div class="chain">
+        <div data-icon="folder" data-out="元の記録" data-verb="作業メモ・履歴など">各リポジトリ</div>
+      </div>
+      <div class="chain">
+        <div data-logo="github" data-out="テスト結果">GitHub</div>
+      </div>
+    </div>
+
+    <div class="node agent" data-trigger="30分ごと">
+      <div class="art">
+        <svg width="78" height="70" viewBox="0 0 78 70" fill="white" stroke="var(--ink)" stroke-width="2" aria-hidden="true">
+          <rect x="1" y="1" width="76" height="68" rx="9"/>
+          <g id="server">
+            <rect x="10" y="12" width="58" height="19" rx="4" stroke="var(--line)"/>
+            <circle cx="20" cy="21.5" r="3" stroke="none" fill="var(--teal)"/>
+            <path d="M30 21.5H60" stroke="var(--line)" stroke-width="3"/>
+          </g>
+          <use href="#server" y="27"/>
+        </svg>
+      </div>
+      <span class="name">常に動くプログラム</span>
+      <span class="verb">1画面に集める</span>
+    </div>
+
+    <div class="outputs">
+      <div class="node" data-in="開発の状態">
+        <div class="art dashboard">
+          <div class="screen">
+            <strong>進捗・本人待ち・自動テスト</strong>
+            <svg width="168" height="100" viewBox="0 0 168 100" aria-label="4リポジトリの観測画面" role="img">
+              <g id="repo" fill="none" stroke="var(--line)" stroke-width="1.5">
+                <rect x="1" y="1" width="78" height="44" rx="5"/>
+                <path d="M10 12H70" stroke-width="5"/>
+                <rect x="10" y="24" width="16" height="12" rx="3"/>
+                <path d="M35 30H53M60 30l4 4 7-9" stroke="var(--gray)" stroke-width="2"/>
+              </g>
+              <use href="#repo" x="88"/>
+              <use href="#repo" y="54"/>
+              <use href="#repo" x="88" y="54"/>
+              <path d="M10 12h38M98 12h25M10 66h50M98 66h18" stroke="var(--teal)" stroke-width="5"/>
+            </svg>
+          </div>
+          <div data-icon="person">本人</div>
+        </div>
+        <span class="name">開発ダッシュボード</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

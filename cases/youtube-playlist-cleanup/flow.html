@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>YouTube のマイリストを整理する手順</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/youtube-playlist-cleanup/flow.html cases/youtube-playlist-cleanup/flow.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="flow steps" aria-label="本人が残す基準と統合・削除の方針を決め、ChatGPT Work が画面で確認・分類・整理する。本人が結果を確認し、例外を判断する">
+    <section data-out="残す基準と整理方針">
+      <h2 data-icon="person">本人</h2>
+      <div class="action">残す基準と、統合・削除の方針を決める</div>
+    </section>
+
+    <section data-out="整理結果">
+      <h2 data-logo="openai">ChatGPT（Computer Use）</h2>
+      <div class="action" data-logo="youtube">マイリストを確認し、分類して統合候補を出す</div>
+      <div class="action"><div>許可された範囲で、マイリストを作成・統合・削除する<small>操作の件数と変更前後は未確認</small></div></div>
+    </section>
+
+    <section>
+      <h2 data-icon="person">本人</h2>
+      <div class="delivery">
+        <strong>整理結果を確認し、例外を判断する</strong>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

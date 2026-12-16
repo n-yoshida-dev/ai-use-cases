@@ -15,21 +15,19 @@
       <h2 data-logo="openai" data-plugin="mercari">ChatGPT のメルカリプラグイン</h2>
       <div class="action" data-logo="notion">Notion の欲しい物と定価を読み、メルカリで出品を探す</div>
       <div class="action">商品の状態を見て、出品価格を定価と比べる</div>
-      <dl class="results">
-        <div>
-          <dt>お買い得</dt>
-          <dd>候補として提案する</dd>
+      <div class="lanes">
+        <div class="lane" data-to="decide">
+          <div class="case" data-tone="amber"><strong>お買い得</strong><span>候補として提案する</span><small>新品同様で半額など</small></div>
         </div>
-        <div>
-          <dt>見送り</dt>
-          <dd>提案しない</dd>
+        <div class="lane">
+          <div class="case" data-tone="gray"><strong>見送り</strong><span>提案しない</span></div>
         </div>
-      </dl>
+      </div>
     </section>
 
     <section>
       <h2 data-icon="person">本人</h2>
-      <div class="delivery" data-icon="offer">
+      <div class="delivery" id="decide" data-icon="offer">
         <strong>提案を見て、買うかどうかを決める</strong>
       </div>
     </section>

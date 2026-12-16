@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>4つの台帳を点検して副業の全体図を作る</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/side-business-hub/cover.html cases/side-business-hub/cover.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="cover" aria-label="Claude Code が各施策の要点を4つの台帳に写す。点検の道具は食い違いがあれば止まり、通れば6つのタブがある1画面を作る">
+    <div class="inputs">
+      <div class="chain">
+        <div data-icon="folder" data-out="記録">各施策</div>
+      </div>
+      <div class="chain">
+        <div data-icon="person" data-out="直し">本人</div>
+      </div>
+    </div>
+
+    <div class="agent" data-logo="claude" data-verb="台帳に写す">Claude Code</div>
+
+    <div class="outputs">
+      <div class="chain">
+        <div class="node" data-in="各施策の要点">
+          <div class="art">
+            <svg width="70" height="82" viewBox="0 0 70 82" aria-hidden="true">
+              <g id="ledger">
+                <path d="M1 1H22L31 10V37H1Z" fill="white" stroke="var(--gray)" stroke-width="1.5"/>
+                <path d="M22 1V10H31M6 15H26M6 21H26M6 27H21" fill="none" stroke="var(--line)" stroke-width="2"/>
+              </g>
+              <use href="#ledger" x="38"/>
+              <use href="#ledger" y="44"/>
+              <use href="#ledger" x="38" y="44"/>
+            </svg>
+          </div>
+          <span class="name">4つの台帳</span>
+        </div>
+
+        <div class="node">
+          <div class="art">
+            <svg width="70" height="80" viewBox="0 0 70 80" fill="white" stroke="var(--ink)" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="6" width="54" height="66" rx="6"/>
+              <rect x="16" y="1" width="26" height="11" rx="3"/>
+              <path d="M10 25l4 4 7-8M10 40l4 4 7-8M10 55l4 4 7-8" fill="none"/>
+              <path d="M26 25H47M26 40H47M26 55H39" stroke="var(--line)" stroke-width="3"/>
+              <circle cx="54" cy="64" r="15" fill="var(--teal)" stroke="white"/>
+              <path d="M46 64H62" stroke="white" stroke-width="4"/>
+            </svg>
+          </div>
+          <span class="name">点検の道具</span>
+          <span class="verb">食い違いで止まる</span>
+        </div>
+
+        <div class="node">
+          <div class="art screen">
+            <svg width="108" height="76" viewBox="0 0 108 76" fill="white" stroke="var(--gray)" stroke-width="1.5" aria-hidden="true">
+              <path d="M1 12V3H15V12M19 12V3H33V12M37 12V3H51V12M55 12V3H69V12M73 12V3H87V12M91 12V3H105V12"/>
+              <path d="M37 12V3H51V12" stroke="var(--teal)" fill="var(--teal)"/>
+              <path d="M23 30H43M23 61L43 30M23 61H43M65 30L85 45M65 61L85 45" stroke="var(--teal)" fill="none"/>
+              <rect x="1" y="22" width="22" height="16" rx="4"/>
+              <rect x="1" y="53" width="22" height="16" rx="4"/>
+              <rect x="43" y="22" width="22" height="16" rx="4"/>
+              <rect x="43" y="53" width="22" height="16" rx="4"/>
+              <rect x="85" y="37" width="22" height="16" rx="4"/>
+            </svg>
+          </div>
+          <span class="name">副業の全体図</span>
+          <span class="verb">1画面に6つのタブ</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,4 +1,5 @@
 """このケースの概念図だけを生成する。Python 3 / Pillow / 日本語フォント。
+cover.html に移した（試作中）
 python cases/shopping-decision-notes/figure.py --font /path/to/JapaneseFont.ttf
 例：python cases/shopping-decision-notes/figure.py --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
 共通部品は scripts/figkit.py（サービスのロゴは scripts/logos/）。生成後に日本語・切れ・重なりを目視確認する。

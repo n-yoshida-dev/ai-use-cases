@@ -10,8 +10,11 @@
   <script defer src="../../scripts/figkit-html/figkit.js"></script>
 </head>
 <body>
-  <main class="cover" aria-label="Notion の点数順の欲しい物と本人が伝えるお小遣いから、Claude Code が買える月を計算し、計画画面に出す流れ">
+  <main class="cover" aria-label="Notion の点数順の欲しい物、Keepa の値段の履歴と Amazon のセール日程、本人が伝えるお小遣いから、Claude Code が買う月を計算し、計画画面に出す流れ">
     <div class="inputs">
+      <div class="chain">
+        <div data-icon="person" data-out="今あるお小遣い">本人</div>
+      </div>
       <div class="chain">
         <div class="node" data-out="点数順の一覧">
           <div class="art screen">
@@ -21,7 +24,12 @@
         </div>
       </div>
       <div class="chain">
-        <div data-icon="person" data-out="今あるお小遣い">本人</div>
+        <div class="node" data-out="セール時期">
+          <div class="art screen">
+            <div data-logo="keepa">値段の履歴</div>
+            <div data-logo="amazon">セール日程</div>
+          </div>
+        </div>
       </div>
     </div>
 

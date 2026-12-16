@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>次の会話への作業メモと本人待ち</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/handoff-and-todo-files/cover.html cases/handoff-and-todo-files/cover.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="cover" aria-label="作業を終える前に Claude Code が作業メモと本人待ちを書き、次の会話で作業を再開する。本人の答えは TODO.md に残す">
+    <div class="chain">
+      <div data-logo="claude" data-verb="作業を終える前に書く" data-out="今の状況">Claude Code</div>
+      <div class="node" data-out="再開の手順">
+        <div class="art screen sheet">
+          <strong>作業メモ</strong>
+          <div data-icon="lines"></div>
+        </div>
+        <span class="name">HANDOFF.md</span>
+      </div>
+      <div data-logo="claude" data-verb="次の会話で再開する">Claude Code</div>
+    </div>
+
+    <div class="chain">
+      <div data-logo="claude" data-verb="作業を終える前に書く" data-out="確認待ち">Claude Code</div>
+      <div class="node">
+        <div class="art screen sheet">
+          <strong>本人待ち</strong>
+          <div data-icon="lines"></div>
+        </div>
+        <span class="name">TODO.md</span>
+      </div>
+      <div data-icon="person" data-out="答え" data-verb="会話で答える">本人</div>
+      <div data-logo="claude" data-verb="次の会話で記録" data-out="答え">Claude Code</div>
+      <div class="node">
+        <div class="art screen sheet">
+          <strong>本人の言葉</strong>
+          <div data-icon="lines"></div>
+        </div>
+        <span class="name">TODO.md</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>日曜の読書レビューとコンテキスト更新</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/scheduled-reviews/cover.html cases/scheduled-reviews/cover.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="cover" aria-label="ChatGPT が毎週日曜20:30を基準に読書レビューを行い、別のスケジュールで日曜22:00に会話の差分を保存する。それぞれの結果を本人へ報告する">
+    <div class="inputs">
+      <div class="chain">
+        <div data-logo="github" data-out="読書記録">GitHub</div>
+        <div data-logo="openai" data-trigger="毎週日曜 20:30ごろ" data-verb="読書レビューを更新" data-out="レビュー結果">ChatGPT</div>
+      </div>
+      <div class="chain">
+        <div class="node" data-out="会話の差分">
+          <div class="art">
+            <svg width="78" height="66" viewBox="0 0 78 66" aria-hidden="true">
+              <path d="M11 2H67Q76 2 76 11V41Q76 50 67 50H36L17 64V50H11Q2 50 2 41V11Q2 2 11 2Z"
+                    fill="white" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M14 19H64M14 32H50" stroke="var(--line)" stroke-width="4"/>
+            </svg>
+          </div>
+          <span class="name">ChatGPT の会話</span>
+        </div>
+        <div data-logo="openai" data-trigger="毎週日曜 22:00" data-verb="コンテキストを更新" data-out="更新の報告">ChatGPT</div>
+      </div>
+    </div>
+
+    <div class="agent" data-icon="person" data-verb="次の行動を決める">本人</div>
+  </main>
+</body>
+</html>

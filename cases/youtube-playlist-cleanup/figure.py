@@ -1,4 +1,6 @@
 """このケースの cover.png / flow.png を生成する。他ケースの画像には触れない。
+cover.html に移した（試作中）
+flow.html に移した（試作中）
 
     python cases/youtube-playlist-cleanup/figure.py --font /absolute/path/日本語フォント
 

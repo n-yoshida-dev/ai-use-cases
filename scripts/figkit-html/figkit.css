@@ -171,6 +171,24 @@ svg, img { display: block; }
 .cover > .chain .node > .art { margin-bottom: 6px; }
 .cover > .chain .verb { margin: 0; font-size: 13px; }
 .cover:has(> .chain) .edge-label { font-size: 13px; white-space: nowrap; }
+/* 独立した段は間を空ける。定期処理が複数あるときは各札の上に時計を置く。 */
+.cover:has(> .chain + :is(.chain, .inputs)) { row-gap: 30px; }
+.inputs .node:has(> .trigger) { margin-top: 34px; }
+.cover:has(.inputs):not(:has(.outputs)) {
+  grid-template-columns: max-content 1fr max-content;
+}
+.inputs:has(.trigger) { column-gap: 108px; }
+
+/* 出力後にも順番がある場合は、最初の出力から右へつなぐ。 */
+.cover:has(.outputs > .chain) {
+  grid-template-columns: max-content 1fr max-content 1.6fr max-content;
+}
+.outputs > .chain {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.outputs > .chain > .node { flex: none; }
 .plugin {
   display: inline-flex;
   align-items: center;
@@ -287,13 +305,63 @@ svg, img { display: block; }
 .flow :is(.action, .detail) + .action { margin-top: 16px; }
 
 /* 担当が何度も交代する手順は、担当と作業を同じ段に置く。 */
-.steps section {
+
+/* 手順の流れ図の分かれ道・合流・横の箱。線は figkit.js が描く。 */
+.flow section { display: grid; grid-template-columns: 1fr; row-gap: 44px; }
+.flow section > h2 { grid-column: 1 / -1; margin-bottom: -22px; }
+.flow section > .detail { margin-top: -30px; }
+.flow section.has-side { grid-template-columns: 3fr 2fr; column-gap: 56px; }
+.flow section.has-side > :not(.side, h2, .lanes) { grid-column: 1; }
+.flow section.has-side > .lanes { grid-column: 1 / -1; }
+.flow .side { grid-column: 2; align-self: center; }
+.lanes {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  grid-template-columns: 240px 1fr;
-  align-items: center;
-  gap: 18px;
-  padding: 20px 24px;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: start;
+  margin-top: 12px;
 }
-.steps h2 { margin: 0; }
-.steps .transfer { padding-block: 12px; min-height: 56px; }
+.lane { display: grid; row-gap: 44px; justify-items: stretch; }
+.case {
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  padding: 14px 16px;
+  text-align: center;
+}
+.case strong { display: block; font-size: 24px; }
+.case span { display: block; font-size: 19px; margin-top: 4px; }
+.case small { display: block; font-size: 17px; color: var(--gray); margin-top: 2px; }
+.lane .action { font-size: 20px; padding: 14px 16px; }
+.case.tone-red { background: #fce9e6; border-color: #d9604f; }
+.tone-red strong { color: #b23a2b; }
+.case.tone-amber { background: #fdf3d8; border-color: #d6a42a; }
+.tone-amber strong { color: #87610a; }
+.case.tone-blue { background: #e6eefa; border-color: #4f7bc0; }
+.tone-blue strong { color: #2d5b9c; }
+.case.tone-gray { background: #eef0f2; border-color: #aab2ba; }
+.tone-gray strong { color: #59636d; }
+.side {
+  background: white;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 20px;
+}
+.side strong { display: flex; align-items: center; gap: 10px; font-size: 21px; }
+.side strong .tile { --tile: 40px; }
+.side p { margin-top: 4px !important; }
+.lane .action { gap: 12px; white-space: nowrap; }
+.lane .action .tile { --tile: 44px; }
+.side strong { justify-content: center; }
+.action small { display: block; font-size: 17px; color: var(--gray); margin-top: 2px; white-space: normal; }
+.flow section > .lanes + * { margin-top: 20px; }
+.flow section > h2 + .detail { margin-top: -10px; }
+.case .when { display: flex; justify-content: center; margin: 0 0 6px; font-size: inherit; }
+.case .when .trigger { margin: 0; }
+.case .trigger { display: inline-flex; font-size: 19px; margin: 0; }
+.questions li { display: flex; align-items: center; justify-content: space-between; gap: .6em; }
+.dots { display: inline-flex; gap: .2em; }
+.dots s { width: .6em; height: .6em; border-radius: 50%; border: 2px solid var(--amber); }
+.dots s.on { background: var(--amber); }

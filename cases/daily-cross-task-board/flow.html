@@ -18,31 +18,19 @@
 
     <section data-out="今日と明日の時間割">
       <h2 data-logo="claude">Claude Code</h2>
-      <div>
-        <div class="action">
-          <div>
-            <strong>本人が決めた優先順位に沿って作業を選ぶ</strong>
-            <p class="detail">前回からの変更を読み、締め切りと着手条件を確認する</p>
-          </div>
+      <div class="action"><div>Todoist・カレンダー・リポジトリの<br>前回からの差だけを読む<small>締め切りと着手条件も確かめる</small></div></div>
+      <div class="action">本人が決めた順に作業を選び、<br>今日と明日の時間割を組む</div>
+      <div class="lanes">
+        <div class="lane" data-to="precheck">
+          <div class="case"><strong>朝・夜</strong><span>時刻で区切って並べる</span></div>
         </div>
-        <div class="action"><strong>今日と明日の時間割を組む</strong></div>
-        <dl class="results">
-          <div>
-            <dt>朝・夜</dt>
-            <dd>時刻で区切って並べる</dd>
-          </div>
-          <div>
-            <dt>平日の日中</dt>
-            <dd>声で進める作業などに<br>所要時間だけを付ける</dd>
-          </div>
-        </dl>
-        <div class="action">
-          <div>
-            開いているボードに時間割をまとめて渡す
-            <p class="detail">期限のないタスクから AI に任せる候補を<br>1〜3件選び、依頼文を付ける</p>
-          </div>
+        <div class="lane" data-to="precheck">
+          <div class="case"><strong>平日の日中</strong><span>所要時間だけを付ける</span></div>
         </div>
       </div>
+      <div class="action" id="precheck">道具が時刻の重なりと<br>先送りの回数を確かめる</div>
+      <div class="action"><div>書き込みを 1 つの束にまとめ、<br>開いているボードに書かせる<small>AI に任せる候補 1〜3 件には依頼文を付ける</small></div></div>
+      <div class="action">ボードの指紋と PC の写しの指紋が<br>一致するかを確かめる</div>
     </section>
 
     <section data-out="チェックや声での指示">

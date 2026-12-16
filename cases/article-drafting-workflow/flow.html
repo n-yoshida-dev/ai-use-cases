@@ -10,7 +10,7 @@
   <script defer src="../../scripts/figkit-html/figkit.js"></script>
 </head>
 <body>
-  <main class="flow steps" aria-label="本人が構成を承認してから Claude Code が執筆し、本人の修正後に限定共有で投稿する。画像を貼って公開するのは本人">
+  <main class="flow steps" aria-label="本人が構成を承認してから Claude Code が執筆し、本人の修正後に Qiita へ限定共有で投稿する。本人が画像を貼って公開し、AI の活用の記事だけ note 版の下書きを作る">
     <section data-out="質問">
       <h2 data-logo="claude">Claude Code</h2>
       <div class="action">元の資料を読み、足りない情報を聞く</div>
@@ -23,7 +23,7 @@
 
     <section data-out="校正済みの下書き">
       <h2 data-logo="claude">Claude Code</h2>
-      <div class="action">本文を一度に書き、textlint で校正する</div>
+      <div class="action"><div>本文を一度に書き、textlint で校正する<small>NG 辞書の言い回しは機械が止める</small></div></div>
     </section>
 
     <section data-out="修正した原稿">
@@ -38,10 +38,28 @@
       </div>
     </section>
 
+    <section data-out="公開した本文">
+      <h2 data-icon="person">本人</h2>
+      <div class="action" data-logo="qiita">画像を貼って公開する</div>
+      <div class="lanes">
+        <div class="lane">
+          <div class="case" data-tone="gray"><strong>技術の記事</strong><span>Qiita だけ</span></div>
+        </div>
+        <div class="lane" data-to="notever">
+          <div class="case"><strong>AI の活用の記事</strong><span>note 版も作る</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-out="note 版の下書き">
+      <h2 data-logo="claude">Claude Code</h2>
+      <div class="action" id="notever"><div>Qiita の最終版から note 版を書く<small>体験談にし、作り方は Qiita へのリンクで示す</small></div></div>
+    </section>
+
     <section>
       <h2 data-icon="person">本人</h2>
-      <div class="delivery" data-logo="qiita">
-        <strong>画像を貼って公開する</strong>
+      <div class="delivery" data-logo="note">
+        <strong>note 版の下書きを読んで直す</strong>
       </div>
     </section>
   </main>

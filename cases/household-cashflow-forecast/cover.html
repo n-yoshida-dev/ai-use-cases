@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>家計の口座が目標額に届く月を予測する</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/household-cashflow-forecast/cover.html cases/household-cashflow-forecast/cover.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+  <style>
+    .screen strong { color: var(--teal); font-size: 18px; }
+  </style>
+</head>
+<body>
+  <main class="cover" aria-label="Claude Code が先月の明細を検算し、計画と本人の直しをもとに月末の値を予測する。目標額に届く月と見直す所を画面に出す">
+    <div class="inputs">
+      <div class="chain">
+        <div class="node" data-out="先月の明細">
+          <div class="art screen sheet">
+            <svg width="68" height="54" viewBox="0 0 68 54" fill="none" stroke-width="4" aria-hidden="true">
+              <path d="M1 3H67M1 19H31M1 34H31M1 49H31" stroke="var(--line)"/>
+              <path d="M42 19H67M50 34H67M38 49H67" stroke="var(--gray)"/>
+            </svg>
+          </div>
+          <span class="name">家計簿アプリ</span>
+        </div>
+      </div>
+      <div class="chain">
+        <div data-icon="papers" data-out="これからの出入り">計画</div>
+      </div>
+      <div class="chain">
+        <div data-icon="person" data-out="計画の直し">本人</div>
+      </div>
+    </div>
+
+    <div class="agent" data-logo="claude" data-verb="検算して予測する">Claude Code</div>
+
+    <div class="outputs">
+      <div class="node" data-in="届く月・見直す所">
+        <div class="art screen">
+          <strong>目標額に届く月</strong>
+          <svg width="216" height="126" viewBox="0 0 216 126" fill="none" role="img" aria-label="予測した月末の値と目標額の交点">
+            <path d="M4 4V120H212" stroke="var(--line)" stroke-width="2"/>
+            <text x="12" y="26" fill="var(--ink)">目標額</text>
+            <path d="M4 38H212" stroke="var(--gray)" stroke-width="2"/>
+            <path d="M5 108L28 98L46 101L64 81L83 74L103 79L125 61L145 55L164 38L186 27L212 12"
+                  stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M164 38V120" stroke="var(--teal)" stroke-width="2"/>
+            <circle cx="164" cy="38" r="12" fill="white" stroke="var(--teal)" stroke-width="5"/>
+            <circle cx="164" cy="38" r="5" fill="var(--teal)"/>
+          </svg>
+        </div>
+        <span class="name">家計の見通し</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
