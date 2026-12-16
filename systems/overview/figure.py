@@ -1,4 +1,5 @@
 """全体図（cover.png）。AI に任せている仕組み全部を、データの流れで 1 枚にまとめる。
+cover.html に移した（試作中）
 左から右へ「入口 → ChatGPT → 置き場（Gmail・Todoist・Google カレンダー・Keepa・Notion・Amazon・YouTube・GitHub）→ Claude Code → 出す物」。本人は上の中央に 1 回だけ。
 
 再生成（リポジトリの根から）:
@@ -60,6 +61,7 @@ cases/handoff-and-todo-files, cases/dev-dashboard-hub, cases/article-drafting-wo
 - 縦に収まらないので、画布をこのファイルの中で 1440×2120 に広げる（上下の余白は保存の前に切り詰める）
 - ロゴの数が多く、fk.save() の 128 色では Qiita の緑が茶色に落ちるので、同じ切り詰めをこのファイルで行い 256 色で保存する
 """
+cover.html に移した（試作中）
 import argparse
 import sys
 from pathlib import Path
