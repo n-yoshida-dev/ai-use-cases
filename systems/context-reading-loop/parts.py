@@ -1,4 +1,5 @@
 """このフォルダの part-context.png・part-record.png・part-review.png（中で動く 3 つの仕組みの図）を生成する。cover.png には触れない。
+part-*.html に移した（試作中）
 
 再生成：リポジトリの root で
     python3 systems/context-reading-loop/parts.py --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc

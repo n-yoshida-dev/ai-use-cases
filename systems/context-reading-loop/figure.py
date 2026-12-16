@@ -1,4 +1,5 @@
 """全体概念図（会話の文脈から次に読む本へ）。
+cover.html に移した（試作中）
 
 再生成：リポジトリの root で
     PYTHONPATH=<Pillow の場所> python3 systems/context-reading-loop/figure.py --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc

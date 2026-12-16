@@ -1,4 +1,5 @@
 """全体概念図（cover.png）。
+cover.html に移した（試作中）
 
 再生成（リポジトリの根から）:
     python3 systems/cross-task-board/figure.py --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc

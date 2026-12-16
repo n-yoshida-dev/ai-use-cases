@@ -22,7 +22,7 @@ ChatGPTが毎週、会話から長期的に必要な差分をpersonal-ai-context
 
 ![本人と ChatGPT の会話を、毎週日曜に ChatGPT が整理して非公開の置き場に書き足す図](part-context.png)
 
-![本人が話した進捗と感想を ChatGPT が読書記録に書く図](part-record.png)
+![本人が話した進捗と感想を ChatGPT が読書記録に書き、本棚サイトに出る図](part-record.png)
 
 ![読書記録・非公開の置き場・今週の会話を ChatGPT が読んで本を採点し、本棚のサイトから次の 1 冊が本人に届く図](part-review.png)
 

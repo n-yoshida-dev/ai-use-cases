@@ -33,6 +33,11 @@
       <path d="M24 18h76M32 32h60M40 46h44" stroke="var(--line)" stroke-width="5"/>
       <rect class="port" x="42" y="0" width="40" height="134" fill="none"/>
     </svg>`,
+    lock: `<svg class="lock" viewBox="0 0 40 46">
+      <path d="M10 20V13a10 10 0 0 1 20 0v7" fill="none" stroke="var(--blue)" stroke-width="4"/>
+      <rect x="3" y="19" width="34" height="25" rx="6" fill="white" stroke="var(--blue)" stroke-width="4"/>
+      <circle cx="20" cy="31" r="4" fill="var(--blue)"/>
+    </svg>`,
     clock: `<svg class="clock" viewBox="0 0 52 52">
       <circle cx="26" cy="26" r="24" fill="white" stroke="currentColor" stroke-width="4"/>
       <path d="M26 26V12M26 26h11" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
@@ -125,8 +130,10 @@
   function prepare() {
     for (const el of main.querySelectorAll("[data-icon], [data-logo]")) {
       const mark = art(el.dataset);
+      // 非公開の置き場は鍵の印を添える。
+      if ("private" in el.dataset) mark.querySelector(".tile").insertAdjacentHTML("beforeend", shapes.lock);
       // 画面の中にあるロゴや絵は独立した札にしない。
-      if (main.classList.contains("cover") && !el.closest(".art")) {
+      if (main.matches(".cover, .map") && !el.closest(".art")) {
         el.classList.add("node");
         el.replaceChildren(mark, span("name", el.textContent.trim()));
         if (el.dataset.verb) el.append(span("verb", el.dataset.verb));
@@ -160,7 +167,7 @@
       const box = item.getBoundingClientRect();
       if (!box.width || !box.height || box.left < frame.left || box.top < frame.top ||
           box.right > frame.right || box.bottom > frame.bottom) {
-        throw new Error(`図の外にはみ出しています: ${item.textContent || item.className}`);
+        throw new Error(`図の外にはみ出しています: ${item.textContent.trim() || item.parentElement.textContent.trim() || item.className}`);
       }
       if (item.classList.contains("edge-label") && boxes.some(other =>
         box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top
@@ -259,7 +266,136 @@
     });
 
     if (main.classList.contains("flow")) drawFlow();
+    if (main.classList.contains("map")) drawMap();
     checkLayout(frame);
+
+    // 全体構成の図。札を grid に置き、data-to="行き先の id|ラベル|道筋; …" で結ぶ。
+    // 道筋は既定が横（横→縦→横）。v は縦にまっすぐ、up は札の上から出て横から入る、
+    // hv は横に出て縦に入る。同じ辺に出入りする線は、相手の高さの順に辺の上から割り当てる。
+    // 縦に長い札（.column）には、相手の高さのまま入る。
+    function drawMap() {
+      const box = node => {
+        const r = node.querySelector(":scope > .art").getBoundingClientRect();
+        const n = node.getBoundingClientRect();
+        return { left: r.left - frame.left, right: r.right - frame.left, top: r.top - frame.top,
+                 bottom: r.bottom - frame.top, cx: r.left - frame.left + r.width / 2, cy: r.top - frame.top + r.height / 2,
+                 h: r.height, foot: n.bottom - frame.top, column: node.classList.contains("column") };
+      };
+      const edges = [];
+      for (const node of main.querySelectorAll("[data-to]")) {
+        for (const part of node.dataset.to.split(";")) {
+          const [id, text = "", route = ""] = part.split("|").map(t => t.trim());
+          if (!id) continue;
+          const to = document.getElementById(id);
+          if (!to) throw new Error(`data-to の行き先がありません: ${id}`);
+          const a = box(node), b = box(to);
+          let r = route;
+          if (!r) r = (b.left < a.cx && a.cx < b.right) || (a.left < b.cx && b.cx < a.right) ? "v" : "h";
+          edges.push({ a, b, text, route: r, from: node, to });
+        }
+      }
+      // 辺ごとの出入り口。key は札と辺。
+      const ends = new Map();
+      const addEnd = (node, side, edge, other, order) => {
+        const key = `${side}`;
+        if (!ends.has(node)) ends.set(node, {});
+        const sides = ends.get(node);
+        (sides[key] ||= []).push({ edge, other, order });
+      };
+      for (const e of edges) {
+        const { a, b } = e;
+        const right = b.cx > a.cx;
+        if (e.route === "h") {
+          addEnd(e.from, right ? "R" : "L", e, b, 0);
+          addEnd(e.to, right ? "L" : "R", e, a, 0);
+        } else if (e.route === "hv") {
+          addEnd(e.from, right ? "R" : "L", e, b, (b.cy > a.cy ? -1 : 1) * Math.abs(b.cx - a.cx));
+        } else if (e.route === "up") {
+          addEnd(e.to, b.cx < a.cx ? "R" : "L", e, a, 0);
+        }
+      }
+      const port = new Map();
+      for (const [node, sides] of ends) {
+        for (const list of Object.values(sides)) {
+          list.sort((x, y) => x.other.cy - y.other.cy || x.order - y.order);
+          const self = box(node);
+          const step = self.h / list.length;
+          list.forEach((end, i) => port.set(`${list === sides.L || list === sides.R ? "" : ""}${edges.indexOf(end.edge)}:${node === end.edge.from ? "out" : "in"}`,
+            self.column ? null : self.cy + (i - (list.length - 1) / 2) * step));
+        }
+      }
+      const portOf = (e, dir) => port.get(`${edges.indexOf(e)}:${dir}`);
+      const label = (text, left, right, y) => {
+        if (!text) return;
+        if (right - left <= 8) throw new Error(`ラベルの幅が足りません: ${text}`);
+        const el = span("edge-label", text);
+        el.style.left = `${(left + right) / 2}px`;
+        el.style.top = `${y - 4}px`;
+        el.style.width = `${right - left - 8}px`;
+        main.append(el);
+        if (el.scrollWidth > el.clientWidth + 1) throw new Error(`ラベルの幅が足りません: ${text}`);
+      };
+      for (const e of edges) {
+        const { a, b, text } = e;
+        if (e.route === "v") {
+          const x = Math.max(a.left, b.left) < Math.min(a.right, b.right)
+            ? (Math.max(a.left, b.left) + Math.min(a.right, b.right)) / 2 : a.cx;
+          const down = b.cy > a.cy;
+          const y1 = down ? a.foot : a.top, y2 = down ? b.top - 1 : b.foot + 1;
+          arrow(`M${x} ${y1} V${y2}`);
+          if (text) {
+            const el = span("edge-label side-label", text);
+            el.style.left = `${x + 8}px`;
+            el.style.top = `${(y1 + y2) / 2}px`;
+            main.append(el);
+          }
+        } else if (e.route === "up") {
+          const into = portOf(e, "in") ?? a.top - 40;
+          const right = b.cx > a.cx;
+          const end = right ? b.left - 1 : b.right + 1;
+          arrow(`M${a.cx} ${a.top} V${into} H${end}`);
+          label(text, Math.min(a.cx, end), Math.max(a.cx, end), into);
+        } else if (e.route === "vh") {
+          const right = b.cx > a.cx;
+          const end = right ? b.left - 1 : b.right + 1;
+          arrow(`M${a.cx} ${a.foot} V${b.cy} H${end}`);
+          label(text, Math.min(a.cx, end), Math.max(a.cx, end), b.cy);
+        } else if (e.route === "hv") {
+          const right = b.cx > a.cx;
+          const y = portOf(e, "out") ?? a.cy;
+          const x1 = right ? a.right : a.left;
+          const y2 = b.cy > y ? b.top - 1 : b.foot + 1;
+          const x2 = e.to.classList.contains("column") ? b.left + 26 * (right ? 1 : -1) + (right ? 0 : b.right - b.left) : b.cx;
+          arrow(`M${x1} ${y} H${x2} V${y2}`);
+          label(text, Math.min(x1, x2), Math.max(x1, x2), y);
+        } else {
+          const right = b.cx > a.cx;
+          const x1 = right ? a.right : a.left, x2 = right ? b.left - 1 : b.right + 1;
+          let y1 = portOf(e, "out"), y2 = portOf(e, "in");
+          if (y1 == null && y2 == null) y1 = y2 = (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2;
+          if (y1 == null) y1 = Math.min(Math.max(y2, a.top + 12), a.bottom - 12);
+          if (y2 == null) y2 = Math.min(Math.max(y1, b.top + 12), b.bottom - 12);
+          const outs = (ends.get(e.from)?.[right ? "R" : "L"] || []).length;
+          const ins = (ends.get(e.to)?.[right ? "L" : "R"] || []).length;
+          // 片方の辺がこの線だけなら、相手の高さに合わせてまっすぐにする。
+          if (outs === 1 && y2 > a.top + 10 && y2 < a.bottom - 10) y1 = y2;
+          else if (ins === 1 && y1 > b.top + 10 && y1 < b.bottom - 10) y2 = y1;
+          const gap = Math.abs(x2 - x1);
+          const turn = Math.min(gap * .26, 38) * (right ? 1 : -1);
+          if (Math.abs(y1 - y2) < 3) {
+            arrow(`M${x1} ${y1} H${x2}`);
+            label(text, Math.min(a.right, b.right) + (right ? 0 : 0), Math.max(a.left, b.left), y1);
+            continue;
+          }
+          const near = e.route === "near" || (e.route !== "far" && outs > 1 && ins <= 1);
+          const x = near ? x1 + turn : x2 - turn;
+          arrow(`M${x1} ${y1} H${x} V${y2} H${x2}`);
+          // ラベルは長い方の横線に置く。
+          if (Math.abs(x2 - x) > Math.abs(x - x1)) label(text, Math.min(x, x2), Math.max(x, x2), y2);
+          else label(text, Math.min(x1, x), Math.max(x1, x), y1);
+        }
+      }
+    }
 
     // 手順の流れ図。作業の箱は上から下へ自動でつなぐ。分かれ道（.lanes）は直前の箱から
     // 各枝へ分ける。枝の先は data-to で指した箱へだけ進み、data-to の無い枝はそこで終わる。

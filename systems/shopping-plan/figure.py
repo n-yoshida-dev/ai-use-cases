@@ -1,4 +1,5 @@
 """全体概念図（欲しい物は Notion の 1 つ）。この全体構成の cover.png を生成する。他の画像には触れない。
+cover.html に移した（試作中）
 
 再生成：リポジトリの root で
     python3 systems/shopping-plan/figure.py --font /absolute/path/日本語フォント

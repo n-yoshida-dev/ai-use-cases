@@ -1,4 +1,5 @@
 """この全体構成の cover.png（記事の種類でネタの出どころと出す先が変わる）を生成する。他の画像には触れない。
+cover.html に移した（試作中）
 
 再生成：リポジトリの root で
     python3 systems/article-writing/figure.py --font /absolute/path/日本語フォント

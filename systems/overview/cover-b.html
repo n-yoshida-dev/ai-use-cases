@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>AIに任せている仕組みの全体図</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py systems/overview/cover.html systems/overview/cover.png
+    仕組みごとに 1 段。列は左から 入力・ChatGPT・置き場・Claude Code・出す物。今動いている流れだけを描く。
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="map" style="--tile: 54px; column-gap: 140px; row-gap: 12px" aria-label="AIに任せている仕組みを、タスク・文脈と読書・買い物・YouTube・作業メモ・記事の6段に分け、入力からChatGPTとClaude Code、置き場、出す物までのデータの流れを並べた全体図">
+    <div class="row-name" style="grid-area: 1 / 1 / 4; align-self: center">タスク</div>
+    <div style="grid-area: 1 / 2" data-logo="gmail" data-to="g1|新着メール">Gmail</div>
+    <div style="grid-area: 2 / 2" data-logo="todoist" data-to="g1|Inboxのタスク">Todoist</div>
+    <div id="g1" style="grid-area: 1 / 3 / 3; align-self: center" data-logo="openai" data-trigger="毎朝6時" data-verb="仕分けて整理" data-to="t1|タスク; ph|朝の報告">ChatGPT</div>
+    <div id="t1" style="grid-area: 1 / 4" data-logo="todoist" data-to="c1|タスク">Todoist</div>
+    <div id="ph" style="grid-area: 2 / 4" data-icon="phone">スマホ</div>
+    <div style="grid-area: 3 / 4" data-logo="googlecalendar" data-to="c1|予定">カレンダー</div>
+    <div id="c1" style="grid-area: 1 / 5 / 4; align-self: center" data-logo="claude" data-verb="時刻で組む" data-to="b1|時間割; t9|完了・リスケ">Claude Code</div>
+    <div id="b1" class="node" style="grid-area: 1 / 6 / 3; align-self: center">
+      <div class="art screen"><div data-icon="checklist"></div></div>
+      <span class="name">横断タスクボード</span>
+    </div>
+    <div id="t9" style="grid-area: 3 / 6" data-logo="todoist">Todoist</div>
+
+    <hr style="grid-row: 4; grid-column: 1 / 7">
+
+    <div class="row-name" style="grid-area: 5 / 1 / 7; align-self: center">文脈と読書</div>
+    <div style="grid-area: 5 / 2 / 7; align-self: center" data-icon="person" data-to="g2|会話・読書の感想">本人</div>
+    <div id="g2" style="grid-area: 5 / 3 / 7; align-self: center" data-logo="openai" data-trigger="毎週日曜" data-verb="整理・採点" data-to="m2|今の状況・目標; r2|読書の記録">ChatGPT</div>
+    <div id="m2" style="grid-area: 5 / 4" data-logo="github" data-private>自分のメモ</div>
+    <div id="r2" style="grid-area: 6 / 4" data-logo="github" data-to="s2|次に読む順">reading-log</div>
+    <div id="s2" style="grid-area: 6 / 6" data-icon="book">読書の本棚</div>
+
+    <hr style="grid-row: 7; grid-column: 1 / 7">
+
+    <div class="row-name" style="grid-area: 8 / 1 / 11; align-self: center">買い物</div>
+    <div style="grid-area: 9 / 2" data-icon="person" data-to="g3|用途と条件">本人</div>
+    <div id="g3" style="grid-area: 9 / 3" data-logo="openai" data-verb="調べて比べる" data-to="n3|欲しい物">ChatGPT</div>
+    <div id="n3" style="grid-area: 9 / 4 / 11; align-self: center" data-logo="notion" data-to="c3|点数順の欲しい物; mer|定価つきの欲しい物">Notion</div>
+    <div style="grid-area: 8 / 4" data-logo="keepa" data-to="c3|値段・セール日程">Keepa・Amazon</div>
+    <div id="c3" style="grid-area: 8 / 5" data-logo="claude" data-verb="買う月を決める" data-to="p3|買う順番">Claude Code</div>
+    <div id="p3" class="node" style="grid-area: 8 / 6">
+      <div class="art screen"><div class="periods"><span>今すぐ</span><span>セール</span><span>◯月</span></div></div>
+      <span class="name">買い物の計画画面</span>
+    </div>
+    <div id="mer" style="grid-area: 10 / 5" data-logo="openai" data-plugin="mercari" data-verb="メルカリで探す" data-to="o3|お買い得の候補">ChatGPT</div>
+    <div id="o3" style="grid-area: 10 / 6" data-icon="offer">提案</div>
+
+    <hr style="grid-row: 11; grid-column: 1 / 7">
+
+    <div class="row-name" style="grid-area: 12 / 1; align-self: center">YouTube</div>
+    <div style="grid-area: 12 / 2" data-logo="youtube" data-to="g4|マイリスト">YouTube</div>
+    <div id="g4" style="grid-area: 12 / 3" data-logo="openai" data-verb="基準で整理" data-to="y4|整理後のリスト">ChatGPT</div>
+    <div id="y4" style="grid-area: 12 / 4" data-logo="youtube">YouTube</div>
+
+    <hr style="grid-row: 13; grid-column: 1 / 7">
+
+    <div class="row-name" style="grid-area: 14 / 1 / 16; align-self: center">作業メモ</div>
+    <div style="grid-area: 14 / 4" data-logo="github" data-to="c5|作業メモ">作業のリポジトリ</div>
+    <div id="c5" style="grid-area: 14 / 5" data-logo="claude" data-verb="会話の中で作業" data-to="w5|作業メモ">Claude Code</div>
+    <div id="w5" style="grid-area: 14 / 6" data-logo="github" data-to="d5|進捗・本人待ち">作業のリポジトリ</div>
+    <div id="d5" class="node trigger-left" style="grid-area: 16 / 6" data-trigger="30分ごと">
+      <div class="art screen"><div data-icon="ranking"></div></div>
+      <span class="name">開発ダッシュボード</span>
+    </div>
+
+    <hr style="grid-row: 17; grid-column: 1 / 7">
+
+    <div class="row-name" style="grid-area: 18 / 1 / 20; align-self: center">記事</div>
+    <div style="grid-area: 18 / 4 / 20; align-self: center" data-logo="github" data-to="c6|題材">ネタ帳</div>
+    <div id="c6" style="grid-area: 18 / 5 / 20; align-self: center" data-logo="claude" data-verb="書く・直す" data-to="q6|記事; n6|note 版">Claude Code</div>
+    <div id="q6" style="grid-area: 18 / 6" data-logo="qiita">Qiita</div>
+    <div id="n6" style="grid-area: 19 / 6" data-logo="note">note</div>
+  </main>
+</body>
+</html>

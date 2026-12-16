@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>欲しい物は Notion の 1 つ</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py systems/shopping-plan/cover.html systems/shopping-plan/cover.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="map" style="column-gap: 160px; row-gap: 70px" aria-label="本人の用途と条件から ChatGPT が調べて比べた商品と、Claude Code が毎週選ぶおすすめから本人が押した物を Notion の欲しいものに登録する。点数で並べたその一覧から、Claude Code が買う月を計画画面に出し、ChatGPT のメルカリプラグインがお買い得の候補を提案する全体図">
+    <div style="grid-area: 1 / 1" data-icon="person" data-to="gpt|用途と条件">本人</div>
+    <div id="gpt" style="grid-area: 1 / 2" data-logo="openai" data-verb="調べて比べる" data-to="wish|登録する商品">ChatGPT</div>
+
+    <div style="grid-area: 2 / 1" data-logo="claude" data-trigger="毎週" data-verb="8点を選ぶ" data-to="pick|おすすめ">Claude Code</div>
+    <div id="pick" class="node" style="grid-area: 2 / 2" data-to="wish|押した物">
+      <div class="art screen">
+        <strong>おすすめ</strong>
+        <div class="choices"><span>欲しい</span></div>
+      </div>
+      <span class="name">おすすめの画面</span>
+      <span class="verb">本人が押す</span>
+    </div>
+
+    <div id="wish" style="grid-area: 1 / 3 / 3; align-self: center" data-logo="notion" data-verb="点数で並べる" data-to="plan|点数順の欲しい物; mercari|定価つきの欲しい物">欲しいもの</div>
+
+    <div id="plan" style="grid-area: 1 / 4" data-logo="claude" data-verb="お小遣いで買う月を決める" data-to="screen|いつ何を買うか">Claude Code</div>
+    <div id="screen" class="node" style="grid-area: 1 / 5">
+      <div class="art screen">
+        <strong>1年のお金の流れ</strong>
+        <div class="periods"><span>今すぐ</span><span>セール</span><span>◯月</span></div>
+      </div>
+      <span class="name">計画画面</span>
+    </div>
+
+    <div id="mercari" style="grid-area: 2 / 4" data-logo="openai" data-plugin="mercari" data-verb="お買い得を探す" data-to="offer|お買い得の候補">メルカリプラグイン</div>
+    <div id="offer" style="grid-area: 2 / 5" data-icon="offer">提案</div>
+  </main>
+</body>
+</html>

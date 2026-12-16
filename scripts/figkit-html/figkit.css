@@ -365,3 +365,48 @@ svg, img { display: block; }
 .dots { display: inline-flex; gap: .2em; }
 .dots s { width: .6em; height: .6em; border-radius: 50%; border: 2px solid var(--amber); }
 .dots s.on { background: var(--amber); }
+
+/* 全体構成の図。札は style="grid-area: 行 / 列" で置き、data-to で結ぶ。 */
+.map {
+  --tile: 66px;
+  display: grid;
+  column-gap: 120px;
+  row-gap: 40px;
+  padding: 44px 34px 28px;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+  font-size: 14px;
+}
+.map .node { max-width: 132px; align-self: start; }
+.map .node:not(.column) { display: grid; grid-template-rows: auto auto 1lh; justify-items: center; }
+.map .verb { font-size: 12.5px; }
+.map .name, .map .verb { white-space: nowrap; }
+.map .node:has(> .screen) { max-width: none; }
+.map .edge-label { font-size: 12.5px; white-space: nowrap; text-wrap: nowrap; }
+.map .side-label { transform: translateY(-50%); width: auto !important; text-align: left; }
+.map .row-name {
+  justify-self: start;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.map .row-name small { display: block; font-size: 12.5px; font-weight: 400; color: var(--gray); }
+.map hr { grid-column: 1 / -1; width: 100%; border: 0; border-top: 1.5px solid var(--line); margin: 0; }
+.tile { position: relative; }
+.tile .lock { position: absolute; width: 34%; height: auto; right: -14%; bottom: -12%; grid-area: auto; }
+.map .column { align-self: stretch; max-width: none; }
+.map .column > .art {
+  flex: 1;
+  width: 104px;
+  background: white;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+}
+.map .column > .art .tile svg { display: none; }
+.map .column > .art .tile img { width: 72%; }
+.map .periods > span { white-space: nowrap; }
+.map .column > .trigger { bottom: auto; top: 0; right: calc(100% + 12px); font-size: 13px; }
+.map .row-name a { color: inherit; text-decoration: none; }
+.map .trigger-left > .trigger { bottom: auto; top: 0; right: calc(100% + 12px); }
