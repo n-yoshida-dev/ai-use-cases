@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>聞き取りから記事の下書きまで</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/article-drafting-workflow/cover.html cases/article-drafting-workflow/cover.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="cover" aria-label="Claude Code が資料を読んで質問し、本人が声で答える。その答えから Claude Code が書いた下書きを本人が直す">
+    <div class="chain">
+      <div data-icon="folder" data-out="資料">記事の題材</div>
+      <div data-logo="claude" data-verb="資料を読む" data-out="質問">Claude Code</div>
+      <div data-icon="person" data-verb="声で答える" data-out="回答">本人</div>
+      <div data-logo="claude" data-verb="本文を書く" data-out="下書き">Claude Code</div>
+      <div data-icon="person" data-verb="読んで直す">本人</div>
+    </div>
+  </main>
+</body>
+</html>

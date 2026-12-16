@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>X のブックマークを用途別に移す</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/bookmark-to-action/cover.html cases/bookmark-to-action/cover.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="cover" aria-label="本人が気づいたときに整理を頼み、ChatGPT が X のブックマークを用途別に4つの保存先へ移す。例外は本人が判断する">
+    <div class="inputs">
+      <div class="chain">
+        <div data-icon="person" data-out="整理の依頼" data-verb="例外の扱いを決める">本人</div>
+      </div>
+      <div class="chain">
+        <div data-logo="x" data-out="保存した投稿">X</div>
+      </div>
+    </div>
+
+    <div class="agent" data-logo="openai" data-verb="用途で振り分ける">ChatGPT</div>
+
+    <div class="outputs">
+      <div class="node" data-in="分類した投稿">
+        <div class="art screen destinations">
+          <div data-logo="raindrop"><strong>Raindrop</strong><span>記事</span></div>
+          <div data-logo="notion"><strong>Notion</strong><span>欲しい物</span></div>
+          <div data-logo="todoist"><strong>Todoist</strong><span>近々の買い物</span></div>
+          <div data-logo="googlemaps"><strong>Google マップ</strong><span>場所</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

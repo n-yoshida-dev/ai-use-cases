@@ -1,4 +1,5 @@
 """このケースの voice.png（直すほど自分の文体になる）を生成する。他の画像には触れない。
+voice.html に移した（試作中）
 
 再生成：リポジトリの root で
     python3 cases/article-drafting-workflow/voice.py --font /absolute/path/日本語フォント

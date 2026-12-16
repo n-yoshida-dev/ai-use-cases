@@ -1,4 +1,5 @@
 """このケースの cover.png（下書きから投稿まで）を生成する。他ケースの画像には触れない。
+cover.html に移した（試作中）
 
     python cases/article-drafting-workflow/figure.py --font /absolute/path/日本語フォント
 

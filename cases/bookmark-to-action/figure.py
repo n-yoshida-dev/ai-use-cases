@@ -1,4 +1,5 @@
 """概念図 cover.png の編集元。このケースの図だけを再生成する。
+cover.html に移した（試作中）
 
     cd <ai-use-cases のルート> && python3 cases/bookmark-to-action/figure.py --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
 

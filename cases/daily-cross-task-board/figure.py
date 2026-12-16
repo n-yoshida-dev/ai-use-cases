@@ -1,4 +1,5 @@
 """このケースの cover.png を生成する。他ケースの画像には触れない。
+cover.html に移した（試作中）
 
     python cases/daily-cross-task-board/figure.py --font /absolute/path/日本語フォント
 

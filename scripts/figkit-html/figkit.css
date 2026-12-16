@@ -214,6 +214,20 @@ svg, img { display: block; }
 .screen .tile { --tile: 1.4em; }
 .screen .tile svg { display: none; }
 .screen .tile img { width: 100%; }
+/* 保存先と用途を同じ行に並べ、長いサービス名に列幅を合わせる。 */
+.screen.destinations {
+  grid-template-columns: auto max-content 1fr;
+  gap: 16px 12px;
+  padding: 16px;
+  text-align: left;
+  font-size: 15px;
+}
+.screen.destinations > [data-logo] {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+.destinations .tile { --tile: 36px; }
 .inbox { width: 200px; }
 .papers { height: 86px; }
 .checklist { height: 48px; }

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>今日と明日の時間割をボードにまとめる</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/daily-cross-task-board/cover.html cases/daily-cross-task-board/cover.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="cover" aria-label="本人の依頼で Claude Code がタスク、予定、各リポジトリの進捗を読み、朝と夜は時刻、平日の日中は所要時間でボードに並べる">
+    <div class="inputs">
+      <div class="chain">
+        <div data-logo="todoist" data-out="タスク">Todoist</div>
+      </div>
+      <div class="chain">
+        <div data-logo="googlecalendar" data-out="予定">Google カレンダー</div>
+      </div>
+      <div class="chain">
+        <div data-icon="folder" data-out="計画・進捗">各リポジトリ</div>
+      </div>
+    </div>
+
+    <div class="agent" data-logo="claude" data-verb="優先度順に並べる">Claude Code</div>
+
+    <div class="outputs">
+      <div class="node" data-in="今日と明日の時間割">
+        <div class="art screen">
+          <div class="task-tags"><strong>朝・夜</strong>時刻で区切る</div>
+          <div data-icon="checklist"></div>
+          <div class="task-tags"><strong>平日の日中</strong>所要時間</div>
+          <div data-icon="checklist"></div>
+        </div>
+        <span class="name">横断タスクボード</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
