@@ -64,7 +64,7 @@ AI活用の仕組みの正本はこのリポジトリです。仕組みを変え
   - `flow.html` を書いて `flow.png` に書き出す（書き方は下の「図の作り方」）。meta の `visual.explanation_source` に `flow.html` を書く。
   - カード型だった `flow.png`（youtube-playlist-cleanup・scheduled-reviews）は、2026-12-16 にこの型へ描き直した。
 - 架空の実画面を実績として使わない。想定・未確認の結果は README と meta で明示し、図には描かない（未確認の結果を達成済みの絵として描かない）。
-- 図の作り方（2026-12-16 に Claude と Astra で決めて、全 35 枚を移した。それまでは Python と Pillow で座標を書く `figure.py`。古い `figure.py` などと `scripts/figkit.py` はもう使わない）
+- 図の作り方（2026-12-16 に Claude と Astra で決めて、全 35 枚を移した。それまでは Python と Pillow で座標を書く `figure.py`。古い `figure.py` などと `scripts/figkit.py` は 2026-12-17 に消した。Git の履歴から戻せる）
   - 図は HTML で書き、共通の部品 `scripts/figkit-html/`（figkit.css・figkit.js）で配置と線を決め、`python scripts/render_figure.py <図>.html <図>.png` で手元の Chrome から実寸の 2 倍の PNG に書き出す。置く物・順番・渡すデータ・動詞を書けば、座標は部品が決める。画像生成は使わない（毎回絵が変わり、文字とロゴが正確に出ないため）
   - 編集元の HTML は図と同じフォルダに同じ名前で置く（`cover.html` → `cover.png`）。先頭のコメントに書き出しのコマンドを書き、部品は `../../scripts/figkit-html/` から読む。今ある図をまねて書く
   - 図の型は `main` のクラスで選ぶ。`cover`＝入口の図（左に読まれる側の鎖 `.inputs`、中央に AI `.agent`、右に書かれる側 `.outputs`）、`flow`＝手順の流れ図（上の「手順の流れ図」。担当の枠 `section`、やること `.action`、分かれ道 `.lanes`、横の箱 `.side`、届く物 `.delivery`）、`map`＝札を升目に置いて線で結ぶ図（AI が 2 つ以上・行き先が分かれる全体構成の図。例は `systems/overview/cover.html`）
