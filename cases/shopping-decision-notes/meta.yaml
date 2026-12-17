@@ -45,7 +45,7 @@ visual:
   kind: conceptual-diagram
   language: ja
   explanation: null
-  source: cases/shopping-decision-notes/figure.py
+  source: cases/shopping-decision-notes/cover.html
 links:
   related_system: ../../systems/shopping-plan/
   related_case: ../allowance-shopping-plan/

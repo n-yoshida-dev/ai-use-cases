@@ -90,11 +90,11 @@ deck:
 visual:
   cover: cover.png
   language: ja
-  source: figure.py
+  source: systems/shopping-plan/cover.html
   explanation: null
-  render: python3 systems/shopping-plan/figure.py --font /path/to/NotoSansJP.ttf
+  render: python scripts/render_figure.py systems/shopping-plan/cover.html systems/shopping-plan/cover.png
   dependencies:
   - Python 3
-  - Pillow
-  - scripts/figkit.py
-  - 日本語フォント
+  - Google Chrome（書き出しに使う）
+  - scripts/figkit-html/
+  - 日本語フォント（Noto Sans JP など。無ければ Yu Gothic・Meiryo）

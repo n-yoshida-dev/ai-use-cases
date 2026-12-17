@@ -68,7 +68,7 @@ visual:
   kind: conceptual-diagram
   language: ja
   explanation: flow.png
-  source: cases/daily-todoist-triage/figure.py
+  source: cases/daily-todoist-triage/cover.html
   explanation_source: cases/daily-todoist-triage/flow.html
 links:
   related_case: ../scheduled-reviews/

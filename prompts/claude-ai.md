@@ -31,6 +31,6 @@ Claudeの機能は変わる。下記の内容と実際のツールが違えば�
 ## 取得・図・書き込み
 
 - クラウド作業環境に最新mainをcloneする。読むだけなら権限は要らない。書くときはpush権限付きでリポジトリを追加する。push権限付きで追加できなければ書き込まず、作ったファイルを本人へ渡す。
-- 図は `cases/<id>/figure.py` に書き、`python cases/<id>/figure.py --font <日本語フォント>` で生成する。フォントには環境のNoto Sans CJK JPを使う（`fc-list :lang=ja` で確認）。**触るケースの図だけ**を生成・コミットする。他ケースのPNGは再生成しない（見た目が同じでもフォント差でバイナリが変わる）。ただし `scripts/figkit.py` を直したときは全件を描き直す（AGENTS.md「見せ方と図」）。
+- 図は `cases/<id>/cover.html` に書き、`python scripts/render_figure.py cases/<id>/cover.html cases/<id>/cover.png` で書き出す（Chrome か Chromium が要る。場所は環境変数 `CHROME_BIN` でも渡せる。日本語フォントは環境の Noto Sans CJK JP を使う。`fc-list :lang=ja` で確認）。Chrome を動かせなければ図を作らず `figure_todo` に書く。**触るケースの図だけ**を書き出し・コミットする。他ケースのPNGは書き出し直さない（見た目が同じでもフォント差でバイナリが変わる）。ただし `scripts/figkit-html/` を直したときは全件を書き出し直す（AGENTS.md「見せ方と図」）。
 - 生成したPNGは画像として開き、欠字・はみ出し・重なり・矢印の意味の取り違えを目視する。
 - mainへ直接コミットし、ルール変更とケース追加は別のコミットにする。push直前に `git fetch` し、リモートのmainが進んでいればrebaseして差分を見直す。force pushしない。ブランチ・PRは作らない（Publicではそれも公開される）。

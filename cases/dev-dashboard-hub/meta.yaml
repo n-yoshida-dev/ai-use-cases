@@ -48,7 +48,7 @@ visual:
   kind: conceptual-diagram
   language: ja
   explanation: null
-  source: cases/dev-dashboard-hub/figure.py
+  source: cases/dev-dashboard-hub/cover.html
 links:
   related_system: ../../systems/cross-task-board/
   related_case: ../daily-cross-task-board/

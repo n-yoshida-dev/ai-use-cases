@@ -47,7 +47,7 @@ visual:
   kind: conceptual-diagram
   language: ja
   explanation: null
-  source: cases/bookmark-to-action/figure.py
+  source: cases/bookmark-to-action/cover.html
 links:
   related_system: ../../systems/daily-task-hub/
   related_case: ../youtube-playlist-cleanup/

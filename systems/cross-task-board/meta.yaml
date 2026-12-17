@@ -3,13 +3,13 @@ kind: system-overview
 visual:
   cover: cover.png
   language: ja
-  source: figure.py
-  render: python figure.py /path/to/NotoSansJP.ttf
+  source: systems/cross-task-board/cover.html
+  render: python scripts/render_figure.py systems/cross-task-board/cover.html systems/cross-task-board/cover.png
   dependencies:
   - Python 3
-  - Pillow
-  - scripts/figkit.py
-  - 日本語フォント
+  - Google Chrome（書き出しに使う）
+  - scripts/figkit-html/
+  - 日本語フォント（Noto Sans JP など。無ければ Yu Gothic・Meiryo）
 id: cross-task-board
 title: 今日やることを1枚のボードにまとめる
 summary: Todoist・予定・各リポジトリの作業・本人待ち（各リポジトリのTODO.md）・開発状況をClaude Codeが集め、時刻つきのボードにして本人が実行する。

@@ -22,8 +22,8 @@ visual:
   language: ja
   explanation: null   # 手順の流れ図を足したら flow.png
   explanation_source: null   # flow.png を flow.html から描いたら flow.html
-  source: null        # figure.py
-  extra: []           # そのほかの図：- image: score.png / source: cases/<id>/score.py
+  source: null        # cases/<id>/cover.html
+  extra: []           # そのほかの図：- image: score.png / source: cases/<id>/score.html
 links: {}
 platforms: []
 modes: []

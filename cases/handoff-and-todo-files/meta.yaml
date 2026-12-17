@@ -54,7 +54,7 @@ visual:
   kind: conceptual-diagram
   language: ja
   explanation: null
-  source: cases/handoff-and-todo-files/figure.py
+  source: cases/handoff-and-todo-files/cover.html
 links:
   related_case: ../daily-cross-task-board/
   related_system: ../../systems/cross-task-board/

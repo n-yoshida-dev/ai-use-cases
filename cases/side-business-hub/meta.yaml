@@ -47,7 +47,7 @@ visual:
   language: ja
   explanation: null
   explanation_source: null
-  source: cases/side-business-hub/figure.py
+  source: cases/side-business-hub/cover.html
   extra: []
 links:
   related_case: ../dev-dashboard-hub/

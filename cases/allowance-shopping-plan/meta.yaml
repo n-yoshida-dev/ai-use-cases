@@ -75,13 +75,13 @@ visual:
   explanation:  # 手順の流れ図（README の折りたたみ。2026-11-02 追加）。値段とセールから買う月・メルカリでお買い得を探す
   - flow-plan.png
   - flow-mercari.png
-  source: cases/allowance-shopping-plan/figure.py
+  source: cases/allowance-shopping-plan/cover.html
   explanation_source:
   - cases/allowance-shopping-plan/flow-plan.html
   - cases/allowance-shopping-plan/flow-mercari.html
   extra:  # README の折りたたみの図（2026-11-02 追加）
-  - {image: score.png, source: cases/allowance-shopping-plan/score.py}
-  - {image: mercari.png, source: cases/allowance-shopping-plan/mercari.py}
+  - {image: score.png, source: cases/allowance-shopping-plan/score.html}
+  - {image: mercari.png, source: cases/allowance-shopping-plan/mercari.html}
 links:
   related_system: ../../systems/shopping-plan/
   related_case: ../shopping-decision-notes/

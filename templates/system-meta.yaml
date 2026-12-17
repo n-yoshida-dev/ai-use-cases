@@ -15,10 +15,10 @@ evidence: []
 visual:
   cover: cover.png
   language: ja
-  source: figure.py
+  source: systems/<id>/cover.html
   explanation: null   # 手順の流れ図を足したら flow.png
   explanation_source: null   # flow.png を flow.html から描いたら flow.html（同じフォルダに残す）
-  extra: []           # そのほかの図：- image: <名前>.png / source: systems/<id>/<名前>.py
+  extra: []           # そのほかの図：- image: <名前>.png / source: systems/<id>/<名前>.html
 # 紹介資料に載せるときだけ書く（任意。形の正本は AGENTS.md「紹介資料に載せる中身（deck）」）
 # deck:
 #   - area: shopping          # overview / tasks / board / reading / shopping / article / dev / browser

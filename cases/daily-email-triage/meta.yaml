@@ -62,7 +62,7 @@ visual:
   kind: conceptual-diagram
   language: ja
   explanation: flow.png
-  source: cases/daily-email-triage/figure.py
+  source: cases/daily-email-triage/cover.html
   explanation_source: cases/daily-email-triage/flow.html
 links:
   related_case: ../daily-todoist-triage/

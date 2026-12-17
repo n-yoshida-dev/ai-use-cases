@@ -98,11 +98,11 @@ deck:
 visual:
   cover: cover.png
   language: ja
-  source: figure.py
+  source: systems/article-writing/cover.html
   explanation: null
-  render: python3 systems/article-writing/figure.py --font /path/to/NotoSansJP.ttf
+  render: python scripts/render_figure.py systems/article-writing/cover.html systems/article-writing/cover.png
   dependencies:
   - Python 3
-  - Pillow
-  - scripts/figkit.py
-  - 日本語フォント
+  - Google Chrome（書き出しに使う）
+  - scripts/figkit-html/
+  - 日本語フォント（Noto Sans JP など。無ければ Yu Gothic・Meiryo）

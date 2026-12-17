@@ -1,6 +1,6 @@
 # サービスのロゴ
 
-図の中でサービスを指すためのロゴ。`figkit.service()` / `figkit.logo()` が読む。
+図の中でサービスを指すためのロゴ。図の HTML の `data-logo="<ファイル名>"` を、`scripts/figkit-html/figkit.js` が PNG で読む。
 
 - 出どころ：[Simple Icons](https://simpleicons.org/)（v15.22.0）。SVG は CC0 1.0。ブランドの色は Simple Icons のデータに合わせた（ChatGPT は OpenAI のロゴを黒で使う）
 - 各ロゴは各社の商標。この一覧ではサービスを指すためにだけ使い、ほかの用途には使わない

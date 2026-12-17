@@ -3,19 +3,19 @@ kind: system-overview
 visual:
   cover: cover.png
   language: ja
-  source: figure.py
+  source: systems/context-reading-loop/cover.html
   explanation: flow-review.png  # 「週 1 回の振り返り」の手順の流れ図（README の折りたたみ）
   explanation_source: systems/context-reading-loop/flow-review.html
-  render: python figure.py /path/to/NotoSansJP.ttf
+  render: python scripts/render_figure.py systems/context-reading-loop/cover.html systems/context-reading-loop/cover.png
   dependencies:
   - Python 3
-  - Pillow
-  - scripts/figkit.py
-  - 日本語フォント
+  - Google Chrome（書き出しに使う）
+  - scripts/figkit-html/
+  - 日本語フォント（Noto Sans JP など。無ければ Yu Gothic・Meiryo）
   extra:  # README の折りたたみの図（2026-11-02 追加。中で動く 3 つの仕組みを 1 枚ずつ）
-  - {image: part-context.png, source: systems/context-reading-loop/parts.py}
-  - {image: part-record.png, source: systems/context-reading-loop/parts.py}
-  - {image: part-review.png, source: systems/context-reading-loop/parts.py}
+  - {image: part-context.png, source: systems/context-reading-loop/part-context.html}
+  - {image: part-record.png, source: systems/context-reading-loop/part-record.html}
+  - {image: part-review.png, source: systems/context-reading-loop/part-review.html}
 id: context-reading-loop
 title: 会話の文脈から次に読む本へ
 summary: ChatGPTの会話から残す非公開文脈と、公開の読書記録を週次レビューでつなぐ。

@@ -55,7 +55,7 @@ visual:
   language: ja
   explanation: null
   explanation_source: null
-  source: cases/household-cashflow-forecast/figure.py
+  source: cases/household-cashflow-forecast/cover.html
   extra: []
 links: {}
 platforms:

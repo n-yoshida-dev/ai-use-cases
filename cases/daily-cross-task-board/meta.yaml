@@ -100,7 +100,7 @@ visual:
   kind: conceptual-diagram
   language: ja
   explanation: flow.png
-  source: cases/daily-cross-task-board/figure.py
+  source: cases/daily-cross-task-board/cover.html
   explanation_source: cases/daily-cross-task-board/flow.html
 links:
   related_system: ../../systems/cross-task-board/

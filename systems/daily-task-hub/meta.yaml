@@ -3,13 +3,13 @@ kind: system-overview
 visual:
   cover: cover.png
   language: ja
-  source: figure.py
-  render: python figure.py /path/to/NotoSansJP.ttf
+  source: systems/daily-task-hub/cover.html
+  render: python scripts/render_figure.py systems/daily-task-hub/cover.html systems/daily-task-hub/cover.png
   dependencies:
   - Python 3
-  - Pillow
-  - scripts/figkit.py
-  - 日本語フォント
+  - Google Chrome（書き出しに使う）
+  - scripts/figkit-html/
+  - 日本語フォント（Noto Sans JP など。無ければ Yu Gothic・Meiryo）
 id: daily-task-hub
 title: メール・音声・手入力から実行へ
 summary: Todoistを共有のタスク置き場に、複数の登録経路と毎日の整理をつなぐ。

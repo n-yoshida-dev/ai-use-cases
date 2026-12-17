@@ -9,7 +9,8 @@ visual:
   kind: conceptual-diagram
   language: ja
   explanation: flow.png
-  source: figure.py
+  explanation_source: cases/youtube-playlist-cleanup/flow.html
+  source: cases/youtube-playlist-cleanup/cover.html
 links: {}
 id: youtube-playlist-cleanup
 title: YouTubeマイリスト整理をAIへ委譲

@@ -9,7 +9,8 @@ visual:
   kind: conceptual-diagram
   language: ja
   explanation: flow.png
-  source: figure.py
+  explanation_source: cases/scheduled-reviews/flow.html
+  source: cases/scheduled-reviews/cover.html
 links:
   related_system: ../../systems/context-reading-loop/
 id: scheduled-reviews
