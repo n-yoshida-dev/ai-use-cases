@@ -16,6 +16,6 @@
 - 画面を開いたときは手元のデータをすぐ返し、データが古ければ裏で作り直す。常駐はOSのサービス管理に任せる。
 - パッケージもビルドも無し。標準ライブラリと素のHTMLだけ（自動テストの結果はGitHub CLIで取得）。
 
-[横断タスクボードの全体像](../../systems/cross-task-board/) ／ [横断タスクボードで今日と明日を組む](../daily-cross-task-board/)
+[横断タスクボードの全体像](../../systems/cross-task-board/) ／ [横断タスクボードで今日やる順を決める](../daily-cross-task-board/)
 
 [一覧へ戻る](../../README.md)

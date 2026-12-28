@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title>今日と明日の時間割をボードにまとめる</title>
+  <title>今日やる順をボードにまとめる</title>
   <!-- リポジトリのルートで再生成
     python scripts/render_figure.py cases/daily-cross-task-board/cover.html cases/daily-cross-task-board/cover.png
   -->
@@ -10,7 +10,7 @@
   <script defer src="../../scripts/figkit-html/figkit.js"></script>
 </head>
 <body>
-  <main class="cover" aria-label="毎日 3 回の定期実行と本人の依頼で、Claude Code がタスク、予定、各リポジトリの進捗を読み、朝と夜は時刻、平日の日中は所要時間でボードに並べる">
+  <main class="cover" aria-label="毎日 3 回の定期実行と本人の依頼で、Claude Code がタスク、予定、各リポジトリの進捗を読み、優先度の順に、所要時間を付けてボードに並べる">
     <div class="inputs">
       <div class="chain">
         <div data-logo="todoist" data-out="タスク">Todoist</div>
@@ -27,11 +27,11 @@
 
     <div class="outputs">
       <div class="chain" style="gap: 96px">
-        <div class="node" data-in="今日と明日の時間割" data-out="時間割">
+        <div class="node" data-in="やる順・所要時間" data-out="やる順">
           <div class="art screen">
-            <div class="task-tags"><strong>朝・夜</strong>時刻で区切る</div>
+            <div class="task-tags"><strong>1 番目</strong>10分</div>
             <div data-icon="checklist"></div>
-            <div class="task-tags"><strong>平日の日中</strong>所要時間</div>
+            <div class="task-tags"><strong>2 番目</strong>30分</div>
             <div data-icon="checklist"></div>
           </div>
           <span class="name">横断タスクボード</span>
