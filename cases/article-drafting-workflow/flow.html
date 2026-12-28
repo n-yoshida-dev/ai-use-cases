@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title>聞き取りから Qiita での公開まで</title>
+  <title>聞き取りから公開まで</title>
   <!-- リポジトリのルートで再生成
     python scripts/render_figure.py cases/article-drafting-workflow/flow.html cases/article-drafting-workflow/flow.png
   -->
@@ -10,56 +10,64 @@
   <script defer src="../../scripts/figkit-html/figkit.js"></script>
 </head>
 <body>
-  <main class="flow steps" aria-label="本人が構成を承認してから Claude Code が執筆し、本人の修正後に Qiita へ限定共有で投稿する。本人が画像を貼って公開し、AI の活用の記事だけ note 版の下書きを作る">
+  <main class="flow steps" aria-label="Claude Code が質問と材料集めをし、Gemini 4 Neon が構成と下書きを書き、Claude Code が直し、背景を知らない読者役が読み、本人が直して OK を出してから公開する">
     <section data-out="質問">
       <h2 data-logo="claude">Claude Code</h2>
-      <div class="action">元の資料を読み、足りない情報を聞く</div>
+      <div class="action"><div>題材の資料を読み、足りないことを聞く</div></div>
     </section>
 
-    <section data-out="回答と承認済みの構成">
+    <section data-out="答え">
       <h2 data-icon="person">本人</h2>
-      <div class="action">声で答え、記事の構成に OK を出す</div>
+      <div class="action"><div>声で答える</div></div>
     </section>
 
-    <section data-out="校正済みの下書き">
+    <section data-out="材料と文章の決まり">
       <h2 data-logo="claude">Claude Code</h2>
-      <div class="action"><div>本文を一度に書き、textlint で校正する<small>NG 辞書の言い回しは機械が止める</small></div></div>
+      <div class="action"><div>答え・資料・文章の決まりを、1 つの依頼にまとめる<small>「材料に無い体験・感想・数字を作らない」と必ず書く</small></div></div>
     </section>
 
-    <section data-out="修正した原稿">
+    <section data-out="構成の案">
+      <h2 data-logo="gemini">Gemini 4 Neon</h2>
+      <div class="action"><div>構成を書く</div></div>
+    </section>
+
+    <section data-out="OK の出た構成">
       <h2 data-icon="person">本人</h2>
-      <div class="action">下書きを読んで直し、タイトルを決める</div>
+      <div class="action"><div>構成に OK を出す</div></div>
     </section>
 
-    <section data-out="限定共有の記事">
+    <section data-out="下書き">
+      <h2 data-logo="gemini">Gemini 4 Neon</h2>
+      <div class="action"><div>本文の下書きを書く</div></div>
+    </section>
+
+    <section data-out="題と本文だけ">
       <h2 data-logo="claude">Claude Code</h2>
-      <div class="action" data-logo="qiita">
-        <span>画像を貼る位置に印を付け、<br>Qiita に限定共有で投稿する</span>
-      </div>
+      <div class="action"><div>材料と照らして、事実の違いを直す</div></div>
+      <div class="action"><div>AI らしい日本語を直す<small>文章を直すスキル・本人の文章の原則・NG 辞書</small></div></div>
     </section>
 
-    <section data-out="公開した本文">
+    <section data-out="分からない所">
+      <h2 data-logo="claude">読者役の Claude</h2>
+      <div class="action"><div>背景を知らないまま読み、分からない所を挙げる</div></div>
+    </section>
+
+    <section data-out="直した原稿">
+      <h2 data-logo="claude">Claude Code</h2>
+      <div class="action"><div>説明を書き足し、編集できる画面に出す</div></div>
+    </section>
+
+    <section data-out="公開の OK">
       <h2 data-icon="person">本人</h2>
-      <div class="action" data-logo="qiita">画像を貼って公開する</div>
-      <div class="lanes">
-        <div class="lane">
-          <div class="case" data-tone="gray"><strong>技術の記事</strong><span>Qiita だけ</span></div>
-        </div>
-        <div class="lane" data-to="notever">
-          <div class="case"><strong>AI の活用の記事</strong><span>note 版も作る</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section data-out="note 版の下書き">
-      <h2 data-logo="claude">Claude Code</h2>
-      <div class="action" id="notever"><div>Qiita の最終版から note 版を書く<small>体験談にし、作り方は Qiita へのリンクで示す</small></div></div>
+      <div class="action"><div>画面で文を直す</div></div>
     </section>
 
     <section>
-      <h2 data-icon="person">本人</h2>
-      <div class="delivery" data-logo="note">
-        <strong>note 版の下書きを読んで直す</strong>
+      <h2 data-logo="claude">Claude Code</h2>
+      <div class="action">画像を入れて公開する</div>
+      <div class="lanes">
+        <div class="lane"><div class="case"><strong>どの記事も</strong><span>note に出す</span></div></div>
+        <div class="lane"><div class="case"><strong>技術の工夫がある記事</strong><span>切り口を変えて Qiita にも</span></div></div>
       </div>
     </section>
   </main>

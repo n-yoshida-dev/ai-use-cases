@@ -30,3 +30,6 @@
 | keepa | Keepa（Amazon の値段の履歴） |
 | mercari | メルカリ |
 | raindrop | Raindrop.io |
+| gemini | Gemini |
+| buffer | Buffer（SNS の投稿の予約） |
+| threads | Threads |

@@ -1,0 +1,76 @@
+schema_version: 1
+id: x-post-workflow
+title: Xの投稿を、書くAIと読者役のAIに分ける
+status: captured
+publication: published
+category: task-delegation
+tags:
+- claude
+- gemini
+- multi-model
+- x
+- threads
+- buffer
+- reader-review
+summary: Claude Codeが題材を選んで材料を集め、Gemini 4 Neonが投稿文を書く。Claude Codeと、背景を知らない読者役のAIが点検し、本人が直してOKを出した案だけをBufferで予約して、XとThreadsに同じ文を出す。
+human_roles:
+- 確認の画面で案の文を直す
+- 番号でOKか見送りを返す
+- 記事の告知の文にOKを出す
+ai_roles:
+- 毎週土曜に題材を選び、本人の言葉・記事の本文・メモから材料を集める（Claude Code）
+- 投稿文と1行目の候補を書く（Gemini 4 Neon）
+- 材料に無い気持ち・理由・数字を消し、道具で点検する（Claude Code）
+- 投稿の文と点検の表だけを渡され、置いてけぼりになる所を挙げる（読者役のClaude）
+- OKの出た案をBufferで予約し、Threadsにも同じ文を写す（Claude Code）
+- 本人が直した前と後の文を、次の依頼の見本に足す（Claude Code）
+verification:
+  checked_on: '2026-12-29'
+  confirmed:
+  - 投稿の手順のスキル・書き方の決まり・点検の道具があり、上の分担が書かれていることをファイルで確認
+  - 投稿文をGemini 4 Neonに書かせる決まりは2026-12-26、背景を渡さない読者役の点検は2026-12-28に入ったことをコミット履歴で確認
+  - Neonが書いた記事の告知1本が、読者役の点検を通ってXとThreadsに公開済みであることを投稿の台帳で確認
+  - Neonが書いた週の投稿案に、承認済み・予約済み・見送りの物があることを投稿の台帳で確認
+  user_reported:
+  - 本人（2026-12-28。要旨）：記事の執筆とあわせて、Xの投稿の仕組みもこのカタログに書いておきたい
+  unconfirmed:
+  - 週の投稿案（Neonが書いた物）の公開と反応
+  - 読者役の点検で分かりにくさがどれだけ減ったか、確認にかかる時間が減ったかなどの効果
+evidence:
+- type: procedure-document
+  description: 非公開の投稿の手順のスキル・書き方の決まり・点検の道具を読み、仕組みを一般化して記載。投稿案の文、依頼文、確認の画面のURLは掲載しない。
+- type: commit-history
+  description: 執筆のリポジトリのコミット履歴（2026-12-26〜2026-12-28）で、手順を足した日付を確認。
+- type: output-inspection
+  description: 投稿の台帳で、書いたAI・承認・予約・公開の状態を確認。投稿の反応は検証していない。
+outcomes:
+  measured: false
+  notes: 告知1本の公開と、週の案の承認・予約まで確認。効果は未測定。
+visual:
+  cover: cover.png
+  kind: conceptual-diagram
+  language: ja
+  explanation: flow.png
+  source: cases/x-post-workflow/cover.html
+  explanation_source: cases/x-post-workflow/flow.html
+links:
+  related_system: ../../systems/article-writing/
+  related_case: ../article-drafting-workflow/
+platforms:
+- Claude Code
+- Gemini
+modes:
+- work
+- scheduled
+deck:
+- area: article
+  role: part
+  order: 40
+  figure: cover.png
+  alt: 毎週土曜に Claude Code が題材を選び、Gemini 4 Neon が投稿文を書き、Claude Code が点検し、本人が直して選んだ投稿だけが X と Threads に出る図
+  title: X の投稿も同じ分担で書く
+  when: 毎週土曜・記事を公開したとき
+  ai: Claude Code が題材と材料をそろえ、Gemini 4 Neon が投稿文を書く。Claude Code と読者役が点検し、OK の案だけを予約する
+  me: 画面で文を直し、番号で OK か見送りを返す
+  flow: flow.png
+  flow_alt: Claude Code の題材選び、Gemini 4 Neon の投稿文、Claude Code と読者役の点検、本人の返事を経て、OK の案だけを Buffer で予約し、X と Threads に同じ文を出す流れ
