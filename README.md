@@ -42,9 +42,9 @@ ChatGPT・Claude.aiのチャット／Work／スケジュールで、AIへ任せ�
 
 | 横断のスケジュール | 商品比較の記録 | 記事の執筆と投稿 |
 | --- | --- | --- |
-| [![横断タスクボードで1日を組む仕組み](cases/daily-cross-task-board/cover.png)](cases/daily-cross-task-board/) | [![会話から商品メモと購入判断ノートを整理する仕組み](cases/shopping-decision-notes/cover.png)](cases/shopping-decision-notes/) | [![本人の答えをもとにGemini 4 Neonが下書きを書き、Claude Codeが直して公開する仕組み](cases/article-drafting-workflow/cover.png)](cases/article-drafting-workflow/) |
-| **[横断タスクボードで今日と明日を組む](cases/daily-cross-task-board/)** | **[商品比較の判断をNotionに残す](cases/shopping-decision-notes/)** | **[聞き取りから記事を書き、公開まで](cases/article-drafting-workflow/)** |
-| AIがタスク・予定・各リポジトリを読み、時刻と配分の予定をボードに書く。人間が時間割の型を決め、ボードを見て実行する。 | AIが比較の経緯を整理。人間が判断基準を伝え、解釈を訂正する。 | Claude Codeが材料をまとめて直し、Gemini 4 Neonが下書きを書き、読者役のAIが読む。人間が声で答え、直し、公開のOKを出す。 |
+| [![横断タスクボードで今日やる順を決める仕組み](cases/daily-cross-task-board/cover.png)](cases/daily-cross-task-board/) | [![会話から商品メモと購入判断ノートを整理する仕組み](cases/shopping-decision-notes/cover.png)](cases/shopping-decision-notes/) | [![本人の答えをもとにGemini 4 Neonが下書きを書き、Claude Codeが直して公開する仕組み](cases/article-drafting-workflow/cover.png)](cases/article-drafting-workflow/) |
+| **[横断タスクボードで今日やる順を決める](cases/daily-cross-task-board/)** | **[商品比較の判断をNotionに残す](cases/shopping-decision-notes/)** | **[聞き取りから記事を書き、公開まで](cases/article-drafting-workflow/)** |
+| AIがタスク・予定・各リポジトリを読み、やる順と所要時間をボードに書く。人間が目標の順位を決め、ボードを見て実行する。 | AIが比較の経緯を整理。人間が判断基準を伝え、解釈を訂正する。 | Claude Codeが材料をまとめて直し、Gemini 4 Neonが下書きを書き、読者役のAIが読む。人間が声で答え、直し、公開のOKを出す。 |
 | 8日分の作業記録で更新と検算を確認／効果は未測定 | 判断ノートの保存内容と導線を確認／記事での再利用・継続効果は未検証 | Neonが下書きを書いた記事3本の公開を確認／効果は未測定 |
 
 | 次の会話への作業メモ | 開発の観測画面 | 家計の見通し |

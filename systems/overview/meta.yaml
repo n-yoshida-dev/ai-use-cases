@@ -29,7 +29,7 @@ nodes:
   source: ChatGPT
   privacy: private
 - id: claude-code
-  role: 本人の依頼で、置き場を読んで時間割・買う順番・作業メモを書き、記事と投稿の材料をまとめて直す
+  role: 本人の依頼で、置き場を読んでやる順・買う順番・作業メモを書き、記事と投稿の材料をまとめて直す
   source: Claude Code
   privacy: private
 - id: gemini

@@ -14,20 +14,20 @@
   </style>
 </head>
 <body>
-  <main class="map" style="column-gap: 170px" aria-label="Todoist・カレンダー・作業中のリポジトリ（計画・進捗・本人待ち）を Claude Code が集めてボードに時間割と依頼文を書き、本人がボードを見て声で指示し、Claude Code が Todoist に完了・リスケを返す全体図">
+  <main class="map" style="column-gap: 170px" aria-label="Todoist・カレンダー・作業中のリポジトリ（計画・進捗・本人待ち）を Claude Code が集めてボードにやる順と依頼文を書き、本人がボードを見て声で指示し、Claude Code が Todoist に完了・リスケを返す全体図">
     <div id="me" style="grid-area: 1 / 2" data-icon="person" data-to="cc|声の指示">本人</div>
 
     <div style="grid-area: 2 / 1" data-logo="todoist" data-to="cc|タスク">Todoist</div>
     <div style="grid-area: 3 / 1" data-logo="googlecalendar" data-to="cc|今日・明日の予定">カレンダー</div>
     <div style="grid-area: 4 / 1" data-icon="folder" data-to="cc|計画・進捗・本人待ち">作業中のリポジトリ</div>
 
-    <div id="cc" style="grid-area: 3 / 2" data-logo="claude" data-trigger="毎日3回" data-verb="集めて時刻で組む" data-to="board|時間割・依頼文; done|完了・リスケ">Claude Code</div>
+    <div id="cc" style="grid-area: 3 / 2" data-logo="claude" data-trigger="毎日3回" data-verb="優先度順に並べる" data-to="board|やる順・依頼文; done|完了・リスケ">Claude Code</div>
 
     <div id="board" class="node" style="grid-area: 2 / 3 / 4" data-to="me|見て進める|up">
       <div class="art screen">
-        <div class="task-tags"><strong>朝・夜</strong>時刻で区切る</div>
+        <div class="task-tags"><strong>1 番目</strong>10分</div>
         <div data-icon="checklist"></div>
-        <div class="task-tags"><strong>平日の日中</strong>所要時間</div>
+        <div class="task-tags"><strong>2 番目</strong>30分</div>
         <div data-icon="checklist"></div>
       </div>
       <span class="name">横断タスクボード</span>
