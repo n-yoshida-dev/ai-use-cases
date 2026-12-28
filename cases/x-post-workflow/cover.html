@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>材料から X の投稿まで</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/x-post-workflow/cover.html cases/x-post-workflow/cover.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="cover" style="padding-top: 66px" aria-label="毎週土曜に Claude Code が材料を集め、Gemini 4 Neon が投稿文を書き、Claude Code が点検し、本人が直して OK を出した物だけ X と Threads に出る">
+    <div class="chain">
+      <div data-icon="folder" data-out="材料">記事・メモ</div>
+      <div data-logo="claude" data-trigger="毎週土曜" data-verb="題材を選ぶ" data-out="依頼">Claude Code</div>
+      <div data-logo="gemini" data-verb="投稿文を書く" data-out="案">Gemini 4 Neon</div>
+      <div data-logo="claude" data-verb="点検する" data-out="案">Claude Code</div>
+      <div data-icon="person" data-verb="直して選ぶ" data-out="投稿">本人</div>
+      <div data-logo="x">X・Threads</div>
+    </div>
+  </main>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title>聞き取りから記事の下書きまで</title>
+  <title>聞き取りから記事の公開まで</title>
   <!-- リポジトリのルートで再生成
     python scripts/render_figure.py cases/article-drafting-workflow/cover.html cases/article-drafting-workflow/cover.png
   -->
@@ -10,14 +10,14 @@
   <script defer src="../../scripts/figkit-html/figkit.js"></script>
 </head>
 <body>
-  <main class="cover" aria-label="Claude Code が資料を読んで質問し、本人が声で答える。その答えから Claude Code が書いた下書きを本人が直す">
+  <main class="cover" aria-label="本人が声で答え、Claude Code が材料と決まりをまとめて渡し、Gemini 4 Neon が下書きを書き、Claude Code が直し、本人が読んで直して note に出す">
     <div class="chain">
-      <div data-icon="folder" data-out="資料">記事の題材</div>
-      <div data-logo="claude" data-verb="資料を読む" data-out="質問">Claude Code</div>
-      <div data-icon="person" data-verb="声で答える" data-out="回答">本人</div>
-      <div data-logo="claude" data-verb="本文を書く" data-out="下書き">Claude Code</div>
-      <div data-icon="person" data-verb="読んで直す" data-out="原稿">本人</div>
-      <div data-logo="qiita">Qiita</div>
+      <div data-icon="person" data-verb="声で答える" data-out="答え">本人</div>
+      <div data-logo="claude" data-verb="材料をまとめる" data-out="依頼">Claude Code</div>
+      <div data-logo="gemini" data-verb="下書きを書く" data-out="下書き">Gemini 4 Neon</div>
+      <div data-logo="claude" data-verb="確かめて直す" data-out="原稿">Claude Code</div>
+      <div data-icon="person" data-verb="読んで直す" data-out="記事">本人</div>
+      <div data-logo="note">note</div>
     </div>
   </main>
 </body>

@@ -19,8 +19,8 @@ ChatGPT・Claude.aiのチャット／Work／スケジュールで、AIへ任せ�
 
 | 欲しい物から購入まで | 記事のネタから投稿まで |
 | --- | --- |
-| [![ChatGPTが調べて比べた欲しい物をNotionに登録し、Claude Codeが買う月を計画画面に出し、ChatGPTのメルカリプラグインがお買い得を提案する図](systems/shopping-plan/cover.png)](systems/shopping-plan/) | [![記事の種類ごとに、ネタの出どころと出す先（Qiita・note）が変わる図](systems/article-writing/cover.png)](systems/article-writing/) |
-| **[欲しい物はNotionの1つの一覧に、買う月は値段とセールから決める](systems/shopping-plan/)** | **[記事の種類でネタの出どころと出す先を分ける](systems/article-writing/)** |
+| [![ChatGPTが調べて比べた欲しい物をNotionに登録し、Claude Codeが買う月を計画画面に出し、ChatGPTのメルカリプラグインがお買い得を提案する図](systems/shopping-plan/cover.png)](systems/shopping-plan/) | [![材料をClaude Codeがまとめ、Gemini 4 Neonが書き、Claude Codeが直して、記事をnoteとQiitaに、投稿をXとThreadsに出す図](systems/article-writing/cover.png)](systems/article-writing/) |
+| **[欲しい物はNotionの1つの一覧に、買う月は値段とセールから決める](systems/shopping-plan/)** | **[書くAIと確かめるAIを分けて、記事と投稿を出す](systems/article-writing/)** |
 
 [全体構成の一覧](systems/README.md)
 
@@ -42,10 +42,10 @@ ChatGPT・Claude.aiのチャット／Work／スケジュールで、AIへ任せ�
 
 | 横断のスケジュール | 商品比較の記録 | 記事の執筆と投稿 |
 | --- | --- | --- |
-| [![横断タスクボードで1日を組む仕組み](cases/daily-cross-task-board/cover.png)](cases/daily-cross-task-board/) | [![会話から商品メモと購入判断ノートを整理する仕組み](cases/shopping-decision-notes/cover.png)](cases/shopping-decision-notes/) | [![聞き取りから記事を書いて投稿する仕組み](cases/article-drafting-workflow/cover.png)](cases/article-drafting-workflow/) |
-| **[横断タスクボードで今日と明日を組む](cases/daily-cross-task-board/)** | **[商品比較の判断をNotionに残す](cases/shopping-decision-notes/)** | **[聞き取りから記事を書き、投稿まで](cases/article-drafting-workflow/)** |
-| AIがタスク・予定・各リポジトリを読み、時刻と配分の予定をボードに書く。人間が時間割の型を決め、ボードを見て実行する。 | AIが比較の経緯を整理。人間が判断基準を伝え、解釈を訂正する。 | AIが資料を読んで質問し、下書きと校正をして、限定共有で投稿する。人間が声で答え、直し、公開する。 |
-| 8日分の作業記録で更新と検算を確認／効果は未測定 | 判断ノートの保存内容と導線を確認／記事での再利用・継続効果は未検証 | Qiitaの記事1本の公開と書き直しを確認／noteの自動下書き・効果は未検証 |
+| [![横断タスクボードで1日を組む仕組み](cases/daily-cross-task-board/cover.png)](cases/daily-cross-task-board/) | [![会話から商品メモと購入判断ノートを整理する仕組み](cases/shopping-decision-notes/cover.png)](cases/shopping-decision-notes/) | [![本人の答えをもとにGemini 4 Neonが下書きを書き、Claude Codeが直して公開する仕組み](cases/article-drafting-workflow/cover.png)](cases/article-drafting-workflow/) |
+| **[横断タスクボードで今日と明日を組む](cases/daily-cross-task-board/)** | **[商品比較の判断をNotionに残す](cases/shopping-decision-notes/)** | **[聞き取りから記事を書き、公開まで](cases/article-drafting-workflow/)** |
+| AIがタスク・予定・各リポジトリを読み、時刻と配分の予定をボードに書く。人間が時間割の型を決め、ボードを見て実行する。 | AIが比較の経緯を整理。人間が判断基準を伝え、解釈を訂正する。 | Claude Codeが材料をまとめて直し、Gemini 4 Neonが下書きを書き、読者役のAIが読む。人間が声で答え、直し、公開のOKを出す。 |
+| 8日分の作業記録で更新と検算を確認／効果は未測定 | 判断ノートの保存内容と導線を確認／記事での再利用・継続効果は未検証 | Neonが下書きを書いた記事3本の公開を確認／効果は未測定 |
 
 | 次の会話への作業メモ | 開発の観測画面 | 家計の見通し |
 | --- | --- | --- |
@@ -54,12 +54,12 @@ ChatGPT・Claude.aiのチャット／Work／スケジュールで、AIへ任せ�
 | AIが作業を終える前に次の会話への作業メモと本人待ちを書き、答えを記録。人間が会話で答える。 | AIが正本を読んで描く画面を各リポジトリに作る。人間は足すリポジトリと指標を決め、画面は見るだけ。 | AIが明細を読んで検算し、計画と合わせて先の月まで予測して画面に出す。人間が暮らしの値を答え、見直すかを決める。 |
 | 決まり・点検スクリプト・フック・TODO.mdへ移したコミットを確認／古くならずに続くか・効果は未検証 | 休止中（2026-12に片付けた）。4リポジトリが1画面に並ぶことは確認／効果は未測定 | 最初の予測と画面の組み直しを確認／月ごとの更新が続くか・効果は未確認 |
 
-| 副業の全体図 |
-| --- |
-| [![各施策の記録からAIが4つの台帳に要点を写し、点検の道具が食い違いを止めてから、6つのタブの画面を作る仕組み](cases/side-business-hub/cover.png)](cases/side-business-hub/) |
-| **[副業の画面を台帳から作り、食い違いを道具で止める](cases/side-business-hub/)** |
-| AIが各施策の記録から台帳に要点を写し、道具で点検して1つの画面に出す。人間が画面を見て直しを伝える。 |
-| 計画の承認と6タブへの直し・道具の試験を確認／使い続けるか・効果は未確認 |
+| 副業の全体図 | Xの投稿 |
+| --- | --- |
+| [![各施策の記録からAIが4つの台帳に要点を写し、点検の道具が食い違いを止めてから、6つのタブの画面を作る仕組み](cases/side-business-hub/cover.png)](cases/side-business-hub/) | [![Gemini 4 Neonが投稿文を書き、Claude Codeが点検し、本人が選んだ投稿だけがXとThreadsに出る仕組み](cases/x-post-workflow/cover.png)](cases/x-post-workflow/) |
+| **[副業の画面を台帳から作り、食い違いを道具で止める](cases/side-business-hub/)** | **[Xの投稿を、書くAIと読者役のAIに分ける](cases/x-post-workflow/)** |
+| AIが各施策の記録から台帳に要点を写し、道具で点検して1つの画面に出す。人間が画面を見て直しを伝える。 | AIが題材選び・投稿文・点検・予約を分担する。人間が文を直し、出す投稿を選ぶ。 |
+| 計画の承認と6タブへの直し・道具の試験を確認／使い続けるか・効果は未確認 | 告知1本の公開と、週の案の承認・予約を確認／効果は未測定 |
 
 図は仕組みの概念図です。実画面や実績の証拠ではありません。
 図のサービスのロゴは各社の商標で、サービスを指すためにだけ使っています（出どころは [scripts/logos/README.md](scripts/logos/README.md)）。

@@ -11,7 +11,7 @@
   <script defer src="../../scripts/figkit-html/figkit.js"></script>
 </head>
 <body>
-  <main class="map" style="--tile: 54px; column-gap: 140px; row-gap: 12px" aria-label="AIに任せている仕組みを、タスク・文脈と読書・買い物・YouTube・作業メモ・記事の6段に分け、入力からChatGPTとClaude Code、置き場、出す物までのデータの流れを並べた全体図">
+  <main class="map" style="--tile: 54px; column-gap: 140px; row-gap: 12px" aria-label="AIに任せている仕組みを、タスク・文脈と読書・買い物・YouTube・作業メモ・記事と投稿の6段に分け、入力からChatGPT・Claude Code・Gemini、置き場、出す物までのデータの流れを並べた全体図">
     <div class="row-name" style="grid-area: 1 / 1 / 4; align-self: center">タスク</div>
     <div style="grid-area: 1 / 2" data-logo="gmail" data-to="g1|新着メール">Gmail</div>
     <div style="grid-area: 2 / 2" data-logo="todoist" data-to="g1|Inboxのタスク">Todoist</div>
@@ -70,11 +70,14 @@
 
     <hr style="grid-row: 17; grid-column: 1 / 7">
 
-    <div class="row-name" style="grid-area: 18 / 1 / 20; align-self: center">記事</div>
-    <div style="grid-area: 18 / 4 / 20; align-self: center" data-logo="github" data-to="c6|題材">ネタ帳</div>
-    <div id="c6" style="grid-area: 18 / 5 / 20; align-self: center" data-logo="claude" data-verb="書く・直す" data-to="q6|記事; n6|note 版">Claude Code</div>
-    <div id="q6" style="grid-area: 18 / 6" data-logo="qiita">Qiita</div>
-    <div id="n6" style="grid-area: 19 / 6" data-logo="note">note</div>
+    <div class="row-name" style="grid-area: 18 / 1 / 21; align-self: center">記事・投稿</div>
+    <div style="grid-area: 18 / 2 / 21; align-self: center" data-icon="folder" data-to="c6|材料">ネタ・メモ</div>
+    <div id="c6" style="grid-area: 18 / 3 / 21; align-self: center" data-logo="claude" data-verb="まとめる" data-to="g6|依頼">Claude Code</div>
+    <div id="g6" style="grid-area: 18 / 4 / 21; align-self: center" data-logo="gemini" data-verb="書く" data-to="r6|下書き">Gemini 4 Neon</div>
+    <div id="r6" style="grid-area: 18 / 5 / 21; align-self: center" data-logo="claude" data-verb="確かめて直す" data-to="n6|記事; q6|技術の記事; x6|投稿">Claude Code</div>
+    <div id="n6" style="grid-area: 18 / 6" data-logo="note">note</div>
+    <div id="q6" style="grid-area: 19 / 6" data-logo="qiita">Qiita</div>
+    <div id="x6" style="grid-area: 20 / 6" data-logo="x">X・Threads</div>
   </main>
 </body>
 </html>

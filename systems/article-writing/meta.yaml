@@ -1,100 +1,120 @@
 schema_version: 1
 kind: system-overview
 id: article-writing
-title: 記事の種類で、ネタの出どころと出す先が変わる
-summary: 商品紹介は購入判断ノートからnoteへ、AIの活用はネタ帳とこのカタログからQiitaのあとnote版も、技術記事はネタ帳からQiitaへ。どの記事もClaude Codeが書き、投稿は本人。
+title: ネタから記事と投稿まで、書くAIと確かめるAIを分ける
+summary: Claude Codeが材料をまとめ、Gemini 4 Neonが書き、Claude Codeが確かめて直す。記事はnoteを基本にし、技術の工夫がある題材はQiitaにも出す。XとThreadsの投稿も同じ分担で書く。
 related_cases:
 - article-drafting-workflow
+- x-post-workflow
 - shopping-decision-notes
 nodes:
 - id: decision-notes
-  role: 商品紹介のネタ（比べたときの判断の記録）
+  role: 買った物の記事のネタ（比べたときの判断の記録）
   source: Notionの購入判断ノート（非公開）
   privacy: private
 - id: idea-inbox
-  role: AIの活用・技術記事のネタ（記事の候補の置き場）
-  source: GitHubのネタ帳（非公開）
+  role: まだ書き始めていない記事のアイデアの置き場
+  source: Notionの記事ネタ帳（非公開）
   privacy: private
 - id: catalog
   role: AIの活用の記事のネタ（活用事例）
   source: このカタログ（ai-use-cases）
   privacy: public
-- id: claude-write
-  role: ネタに本人が声で肉付けした中身から記事を書く
+- id: claude-brief
+  role: 材料と文章の決まりを1つの依頼にまとめる
   source: cases/article-drafting-workflow
   privacy: private
-- id: qiita
-  role: AIの活用・技術記事の出す先
-  source: Qiita
-  privacy: public
-- id: claude-note
-  role: Qiitaに公開した本文を体験談中心のnote版に直す
+- id: neon-write
+  role: 記事と投稿の最初の文を書く（Gemini 4 Neon）
+  source: cases/article-drafting-workflow
+  privacy: private
+- id: claude-check
+  role: 材料と照らして直し、読者役に読ませてから本人に渡す
   source: cases/article-drafting-workflow
   privacy: private
 - id: note
-  role: 商品紹介・AIの活用の記事のnote版の出す先
+  role: 記事の基本の出す先
   source: note
+  privacy: public
+- id: qiita
+  role: 技術の工夫がある記事の出す先
+  source: Qiita
+  privacy: public
+- id: post-materials
+  role: 投稿の材料（公開した記事・買った物や日々のメモ・本人の言葉）
+  source: cases/x-post-workflow
+  privacy: private
+- id: x-threads
+  role: 投稿の出す先（同じ文）
+  source: X・Threads
   privacy: public
 edges:
 - source: decision-notes
-  target: claude-write
+  target: claude-brief
   operation: read-decision-record
   flow: information
-  evidence: user-reported
+  evidence: procedure-document
 - source: idea-inbox
-  target: claude-write
+  target: claude-brief
   operation: read-topic
   flow: information
-  evidence: user-reported
+  evidence: procedure-document
 - source: catalog
-  target: claude-write
+  target: claude-brief
   operation: read-case
   flow: information
-  evidence: user-reported
-- source: claude-write
+  evidence: procedure-document
+- source: claude-brief
+  target: neon-write
+  operation: request-draft
+  flow: information
+  evidence: commit-history-confirmed
+- source: neon-write
+  target: claude-check
+  operation: return-draft
+  flow: information
+  evidence: commit-history-confirmed
+- source: claude-check
+  target: note
+  operation: publish-after-approval
+  flow: information
+  evidence: commit-history-confirmed
+- source: claude-check
   target: qiita
-  operation: post-limited-share
+  operation: publish-after-approval
   flow: information
   evidence: commit-history-confirmed
-- source: claude-write
-  target: note
-  operation: draft-article
+- source: post-materials
+  target: claude-brief
+  operation: read-materials
   flow: information
-  evidence: user-reported
-- source: qiita
-  target: claude-note
-  operation: read-published-body
+  evidence: procedure-document
+- source: claude-check
+  target: x-threads
+  operation: schedule-after-approval
   flow: information
-  evidence: commit-history-confirmed
-- source: claude-note
-  target: note
-  operation: draft-note-version
-  flow: information
-  evidence: commit-history-confirmed
+  evidence: output-inspection
 verification:
-  checked_on: '2026-11-02'
+  checked_on: '2026-12-29'
   confirmed:
-  - AIの活用の記事1本をQiitaに公開し、公開後に書き直した本文で上書きした（cases/article-drafting-workflow、2026-10-23〜2026-10-31）
-  - Qiitaの本文をもとにnote版の下書きを書き、本人のレビュー中（同、2026-10-31）
+  - Neonが下書きを書いた記事を、Qiitaに1本、noteに2本公開した（cases/article-drafting-workflow）
+  - Neonが書いた記事の告知1本をXとThreadsに公開した（cases/x-post-workflow）
   user_reported:
-  - 本人（2026-11-02）：「商品紹介ってノートにしか公開しませんよ。つまり、キータは関係ないです。（略）キータに書いた後、ノート版に文章を直して、まあ、また加筆修正してノートに展開するよね。（略）キータにしか書けない本当の技術記事みたいなのがあるけど、まあ、それは、まあ、ノートは関係なかったりする」
-  - 本人（2026-11-02）：Notionの購入判断ノートとこのカタログも記事のネタになる（要旨）
+  - 本人（2026-12-28。要旨）：複数のモデルを使った執筆・背景を渡さないレビュー・Xの投稿の仕組みを、このカタログに足したい
   unconfirmed:
-  - 購入判断ノートから書いた商品紹介の記事（まだ1本も無い）
-  - note版を公開した記録
-  - 技術記事を新しい流れで書いた記録と、そのネタの出どころがネタ帳であること
+  - 購入判断ノートから書いた、買った物の記事の公開（下書きまで）
   - 効果（執筆時間・読まれ方など）
 evidence:
 - cases/article-drafting-workflow/meta.yaml
-- 本人の2026-11-02の説明
+- cases/x-post-workflow/meta.yaml
 deck:
 - area: article
   role: whole
   order: 10
   figure: cover.png
-  alt: 商品紹介は購入判断ノートから note へ、AI の活用はネタ帳と公開カタログから Qiita のあと note 版を note へ、技術記事はネタ帳から Qiita へ出す図
-  heading: 記事の種類でネタの出どころと出す先が変わる
-  text: 商品紹介は Notion の購入判断ノートをネタに note だけへ。AI の活用の記事はネタ帳（記事の候補の置き場）と、AI の活用事例を公開しているカタログ（ai-use-cases）をネタに Qiita へ書き、そのあと note 向けに書き直して note にも出す。技術記事はネタ帳から Qiita だけへ。どの記事も、ネタに本人が声で肉付けしてから AI が書き、投稿するのは本人。
+  alt: 購入判断ノート・記事ネタ帳・公開カタログの材料を Claude Code がまとめ、Gemini 4 Neon が書き、Claude Code が直して note と Qiita に出す図。X と Threads の投稿も同じ分担で書く
+  heading: 書く AI と確かめる AI を分ける
+  text: 材料をまとめるのは Claude Code、最初の文を書くのは Gemini 4 Neon、確かめて直すのは Claude Code。記事は note を基本にし、技術の工夫がある題材だけ Qiita にも出す。X と Threads の投稿も同じ分担で書く。最後に本人が直し、OK を出した物だけを出す。
 visual:
   cover: cover.png
   language: ja

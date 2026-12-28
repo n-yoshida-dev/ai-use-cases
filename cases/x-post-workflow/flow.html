@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>題材選びから予約まで</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/x-post-workflow/flow.html cases/x-post-workflow/flow.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="flow steps" aria-label="Claude Code が題材と材料をそろえ、Gemini 4 Neon が書き、Claude Code と背景を知らない読者役が点検し、本人が OK を出した案だけを予約する">
+    <section data-out="材料と、本人の直しの見本">
+      <h2 data-logo="claude" data-trigger="毎週土曜">Claude Code</h2>
+      <div class="action"><div>読んだ人の役に立つ題材だけを選び、材料を集める<small>本人の言葉・記事の本文・買った物のメモ</small></div></div>
+    </section>
+
+    <section data-out="投稿の案">
+      <h2 data-logo="gemini">Gemini 4 Neon</h2>
+      <div class="action"><div>投稿文と、1 行目の候補を書く</div></div>
+    </section>
+
+    <section data-out="投稿の文と点検の表">
+      <h2 data-logo="claude">Claude Code</h2>
+      <div class="action"><div>材料に無い気持ち・理由・数字を消す</div></div>
+    </section>
+
+    <section data-out="分からない所">
+      <h2 data-logo="claude">読者役の Claude</h2>
+      <div class="action"><div>背景を知らないまま読み、置いてけぼりになる所を挙げる</div></div>
+    </section>
+
+    <section data-out="番号の付いた案">
+      <h2 data-logo="claude">Claude Code</h2>
+      <div class="action"><div>直して、確認の画面に並べる</div></div>
+    </section>
+
+    <section data-out="OK の案">
+      <h2 data-icon="person">本人</h2>
+      <div class="action">画面で文を直し、番号で返事をする</div>
+      <div class="lanes">
+        <div class="lane"><div class="case" data-tone="gray"><strong>見送り</strong></div></div>
+        <div class="lane" data-to="reserve"><div class="case"><strong>OK</strong></div></div>
+      </div>
+    </section>
+
+    <section data-out="予約した投稿">
+      <h2 data-logo="claude">Claude Code</h2>
+      <div class="action" id="reserve" data-logo="buffer">Buffer で日時を決めて予約する</div>
+    </section>
+
+    <section>
+      <h2 data-logo="x">X・Threads</h2>
+      <div class="delivery"><strong>同じ文を両方に出す</strong></div>
+    </section>
+  </main>
+</body>
+</html>
