@@ -25,9 +25,9 @@
 </details>
 
 <details>
-<summary>聞き取りから公開までの手順の流れ図を見る</summary>
+<summary>聞き取りから公開・告知までの手順の流れ図を見る</summary>
 
-![Claude Codeの質問と本人の答え、Gemini 4 Neonの構成と下書き、Claude Codeの直し、読者役の点検、本人の直しを経て、noteと、技術の記事だけQiitaにも公開する流れ](flow.png)
+![Claude Codeの質問と本人の答え、Gemini 4 Neonの構成と下書き、Claude Codeの5段の直し、最大2回の読者役の点検、OKが出るまで続く本人の直しを経て公開し、直しを文章の原則に足して告知を出す流れ](flow.png)
 
 </details>
 
