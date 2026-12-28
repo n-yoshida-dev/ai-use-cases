@@ -21,6 +21,7 @@ ai_roles:
 - 毎週土曜に題材を選び、本人の言葉・記事の本文・メモから材料を集める（Claude Code）
 - 投稿文と1行目の候補を書く（Gemini 4 Neon）
 - 材料に無い気持ち・理由・数字を消し、道具で点検する（Claude Code）
+- 人が書いた投稿と混ぜて読み、広告やAIの文に見える案を挙げる（別のAI）
 - 投稿の文と点検の表だけを渡され、置いてけぼりになる所を挙げる（読者役のClaude）
 - OKの出た案をBufferで予約し、Threadsにも同じ文を写す（Claude Code）
 - 本人が直した前と後の文を、次の依頼の見本に足す（Claude Code）
@@ -73,4 +74,4 @@ deck:
   ai: Claude Code が題材と材料をそろえ、Gemini 4 Neon が投稿文を書く。Claude Code と読者役が点検し、OK の案だけを予約する
   me: 画面で文を直し、番号で OK か見送りを返す
   flow: flow.png
-  flow_alt: Claude Code の題材選び、Gemini 4 Neon の投稿文、Claude Code と読者役の点検、本人の返事を経て、OK の案だけを Buffer で予約し、X と Threads に同じ文を出す流れ
+  flow_alt: Claude Code の題材選び、Gemini 4 Neon の投稿文、Claude Code と読者役の点検、本人の返事を経て、OK の案だけを Buffer で予約し、本人の直しを見本に足して、X と Threads に同じ文を出す流れ

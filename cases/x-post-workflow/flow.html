@@ -10,10 +10,11 @@
   <script defer src="../../scripts/figkit-html/figkit.js"></script>
 </head>
 <body>
-  <main class="flow steps" aria-label="Claude Code が題材と材料をそろえ、Gemini 4 Neon が書き、Claude Code と背景を知らない読者役が点検し、本人が OK を出した案だけを予約する">
-    <section data-out="材料と、本人の直しの見本">
+  <main class="flow steps" aria-label="Claude Code が題材と材料をそろえ、Gemini 4 Neon が書き、Claude Code と背景を知らない読者役が点検し、本人が OK を出した案だけを予約して、本人の直しを次の見本に足す">
+    <section data-out="材料・決まり・直しの見本">
       <h2 data-logo="claude" data-trigger="毎週土曜">Claude Code</h2>
-      <div class="action"><div>読んだ人の役に立つ題材だけを選び、材料を集める<small>本人の言葉・記事の本文・買った物のメモ</small></div></div>
+      <div class="action"><div>読んだ人の役に立つ題材だけを選ぶ<small>前に出した話と数字は使わない</small></div></div>
+      <div class="action"><div>材料を集めて、1 つの依頼にまとめる<small>本人の言葉・記事の本文・買った物のメモ</small></div></div>
     </section>
 
     <section data-out="投稿の案">
@@ -23,31 +24,39 @@
 
     <section data-out="投稿の文と点検の表">
       <h2 data-logo="claude">Claude Code</h2>
-      <div class="action"><div>材料に無い気持ち・理由・数字を消す</div></div>
+      <div class="action"><div>材料と 1 文ずつ照らす<small>材料に無い気持ち・理由・数字を消す</small></div></div>
+      <div class="action"><div>決まりに合うかを、道具と点検の表で見る<small>広告のような型・文字数・同じ数字のくり返し</small></div></div>
+      <div class="action"><div>人が書いた投稿と混ぜて、別の AI に見分けさせる<small>広告や AI の文に見えた案は書き直す</small></div></div>
     </section>
 
-    <section data-out="分からない所">
+    <section data-out="点検の済んだ案">
       <h2 data-logo="claude">読者役の Claude</h2>
       <div class="action"><div>背景を知らないまま読み、置いてけぼりになる所を挙げる</div></div>
+      <div class="lanes">
+        <div class="lane" data-to="show"><div class="case"><strong>読めなくなる所がある</strong><span>直して、もう一度読ませる<br>（だめなら題材を替える）</span></div></div>
+        <div class="lane" data-to="show"><div class="case"><strong>無い</strong><span>そのまま進む</span></div></div>
+      </div>
     </section>
 
     <section data-out="番号の付いた案">
       <h2 data-logo="claude">Claude Code</h2>
-      <div class="action"><div>直して、確認の画面に並べる</div></div>
+      <div class="action" id="show"><div>その場で直せる画面に並べる</div></div>
     </section>
 
     <section data-out="OK の案">
       <h2 data-icon="person">本人</h2>
-      <div class="action">画面で文を直し、番号で返事をする</div>
+      <div class="action"><div>画面で文を直し、番号で返事をする</div></div>
       <div class="lanes">
-        <div class="lane"><div class="case" data-tone="gray"><strong>見送り</strong></div></div>
-        <div class="lane" data-to="reserve"><div class="case"><strong>OK</strong></div></div>
+        <div class="lane"><div class="case" data-tone="gray"><strong>見送り</strong><span>出さない</span></div></div>
+        <div class="lane"><div class="case" data-tone="gray"><strong>直しを頼む</strong><span>直した全文を見て、<br>また返事をする</span></div></div>
+        <div class="lane" data-to="reserve"><div class="case"><strong>OK</strong><span>予約に進む</span></div></div>
       </div>
     </section>
 
     <section data-out="予約した投稿">
       <h2 data-logo="claude">Claude Code</h2>
       <div class="action" id="reserve" data-logo="buffer">Buffer で日時を決めて予約する</div>
+      <div class="action"><div>本人が直した前と後の文を、見本に足す<small>次の依頼で、Gemini 4 Neon に渡す</small></div></div>
     </section>
 
     <section>

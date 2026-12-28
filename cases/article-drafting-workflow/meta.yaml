@@ -25,10 +25,11 @@ ai_roles:
 - 元の資料を読んでから質問し、聞き取りの原文を残す（Claude Code）
 - 答え・資料・文章の決まりを1つの依頼にまとめる（Claude Code）
 - 構成と本文の下書きを書く（Gemini 4 Neon）
-- 材料と照らして事実を直し、AIらしい日本語を直す（Claude Code）
-- 題と本文だけを渡され、分からない所を挙げる（読者役のClaude）
+- 材料との照らし合わせ、初めて読む人の目での見直し、AIらしい日本語、文章の原則、使わない言い回しの5段で直す（Claude Code）
+- 題と本文だけを渡され、分からない所を挙げる。読めなくなる所があれば、直したあとにもう一度読む（読者役のClaude）
 - 図をHTMLで描いてPNGにし、画像を入れて公開する（Claude Code）
 - 本人の直しの差分を文章の原則と辞書に足す（Claude Code）
+- 公開した記事を読み、Xの告知を3案書く（Gemini 4 Neon）
 verification:
   checked_on: '2026-12-29'
   confirmed:
@@ -84,7 +85,7 @@ deck:
   ai: Claude Code が質問して材料と決まりをまとめ、Gemini 4 Neon が構成と下書きを書く。Claude Code が材料と照らして事実と日本語を直す
   me: 声で答える。構成に OK を出す。下書きを読んで直し、公開の OK を出す
   flow: flow.png
-  flow_alt: Claude Code の質問と本人の答え、Gemini 4 Neon の構成と下書き、Claude Code の直し、読者役の点検、本人の直しを経て、note と、技術の記事だけ Qiita にも公開する流れ
+  flow_alt: Claude Code の質問と本人の答え、Gemini 4 Neon の構成と下書き、Claude Code の 5 段の直し、最大 2 回の読者役の点検、OK が出るまで続く本人の直しを経て公開し、直しを文章の原則に足して告知を出す流れ
   more:
     summary: 下書きを頼むときに渡す物
     items:
