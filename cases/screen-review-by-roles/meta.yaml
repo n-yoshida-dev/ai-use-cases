@@ -1,0 +1,60 @@
+schema_version: 1
+id: screen-review-by-roles
+title: 作ったアプリの画面を、役を分けたAIに見直させる
+status: captured
+publication: published
+category: task-delegation
+tags:
+- claude
+- codex
+- gemini
+- grok
+- ui-review
+- screenshot
+- multi-agent
+summary: 自作アプリの全画面をClaude Codeが撮って測り、Codex・Gemini 4 Neon・Grokが役を分けて別々に指摘を出す。Claude Codeが1件ずつ確かめて直し、本人は前と後の画像を1回で見て番号で返す。
+human_roles:
+- 役を分けて見直す仕組みにすると決める
+- 前と後の画像を見て、番号で返す
+- 好みと仕様に関わる指摘を決める
+ai_roles:
+- 見る場面の一覧を書き、スマホとPCの幅で撮って崩れを測る
+- 見た目と操作を見る（Codex・Gemini 4 Neon・Claudeの別のエージェント）
+- 要らない物だけを挙げる（Codex・Gemini 4 Neon）
+- 画面の文の一覧から日本語を見る（Gemini 4 Neon・Grok）
+- 指摘を実際の画面で確かめ、直す・本人に聞く・見送るに分ける
+- 直した前と後の画像を1ページに並べる
+verification:
+  checked_on: '2026-12-29'
+  confirmed:
+  - 自作のWebアプリ1つの全28場面で一通り行い、直した後の撮影と計測まで終えた
+  - 本人の指摘15件を伏せ、直す前の画面をAIに見せて照らした。見つけた10件、近いことを言った2件、見つけなかった3件
+  - 「減らす物だけ」の役は、見落としのあとに足した。同じ直す前の画面で、CodexとGemini 4 Neonの両方が、見落としていた要らない注を挙げた
+  - 本人が前と後の画像を見て、直しの取り込みを承認した
+  - 別の自作アプリの11場面でも、場面の一覧を書くだけで撮影・計測・全部の役の回答まで動いた
+  unconfirmed:
+  - 別のアプリで出た指摘が当たっているか
+  - 計測の道具と「減らす物だけ」の役が、答えを知らない画面でも同じように見つけるか（どちらも15件を知ったあとに作った）
+  - 本人の確認の時間が減るか
+evidence:
+- type: output-inspection
+  description: 撮影と計測の結果、各AIの回答、照らし合わせの記録を確認。アプリの画面・回答の全文・道具のコードは掲載しない。
+outcomes:
+  measured: false
+  notes: 15件中10件は1回の試しの結果で、一般の見つける割合ではない。時間の効果は未測定。
+visual:
+  cover: cover.png
+  kind: conceptual-diagram
+  language: ja
+  explanation: flow.png
+  source: cases/screen-review-by-roles/cover.html
+  explanation_source: cases/screen-review-by-roles/flow.html
+  extra: []
+links: {}
+platforms:
+- Claude Code
+- Codex
+- Gemini
+- Grok
+modes:
+- work
