@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>全画面の見直しの手順</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/screen-review-by-roles/flow.html cases/screen-review-by-roles/flow.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="flow steps" aria-label="Claude Code が場面の一覧を書いて撮影と計測をし、役を分けた AI が互いの答えを見ずに指摘を出す。Claude Code が 1 件ずつ画面で確かめ、直す物・直さない物・本人に聞く物に分け、前と後の画像を本人に見せる">
+    <section data-out="全画面の画像と文">
+      <h2 data-logo="claude">Claude Code</h2>
+      <div class="action"><div>場面の一覧を書き、道具で撮って測る<small>空・開いた・誤り・いちばん長い値も入れる</small></div></div>
+    </section>
+
+    <section data-out="役ごとの指摘">
+      <h2>役を分けた AI</h2>
+      <div class="action">互いの答えを見ずに、同時に見る</div>
+      <div class="lanes">
+        <div class="lane" data-to="check"><div class="case"><strong>見た目と操作</strong><span>Codex・Neon・Claude</span></div></div>
+        <div class="lane" data-to="check"><div class="case"><strong>減らす物だけ</strong><span>Codex・Neon</span></div></div>
+        <div class="lane" data-to="check"><div class="case"><strong>日本語</strong><span>Neon・Grok</span></div></div>
+      </div>
+    </section>
+
+    <section data-out="前と後の画像">
+      <h2 data-logo="claude">Claude Code</h2>
+      <div class="action" id="check"><div>1 件ずつ、実際の画面で確かめる<small>多数決にしない</small></div></div>
+      <div class="lanes">
+        <div class="lane" data-to="fix"><div class="case"><strong>再現した</strong><span>直す</span></div></div>
+        <div class="lane" data-to="fix"><div class="case" data-tone="amber"><strong>好み・仕様</strong><span>本人に聞く</span></div></div>
+        <div class="lane"><div class="case" data-tone="gray"><strong>再現しない</strong><span>理由を残して見送る</span></div></div>
+      </div>
+      <div class="action" id="fix">まとめて直して測り直し、1 ページに並べる</div>
+    </section>
+
+    <section>
+      <h2 data-icon="person">本人</h2>
+      <div class="delivery"><strong>1 回で見て、番号で返す</strong></div>
+    </section>
+  </main>
+</body>
+</html>

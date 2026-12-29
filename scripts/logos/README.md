@@ -11,6 +11,7 @@
   - amazon・raindrop：[selfh.st/icons](https://github.com/selfhst/icons)（CC BY 4.0）の SVG を 256px で書き出した
   - mercari：App Store のメルカリのアプリアイコンから、白い地を除いてマークだけを切り出した（SVG なし）
   - keepa：keepa.com のサイトのアイコン（192px）を 256px にした（SVG なし）
+  - grok：[selfh.st/icons](https://github.com/selfhst/icons)（CC BY 4.0）の SVG を黒にして 256px で書き出した（2026-12-29）
 
 | ファイル | サービス |
 |---|---|
@@ -33,3 +34,4 @@
 | gemini | Gemini |
 | buffer | Buffer（SNS の投稿の予約） |
 | threads | Threads |
+| grok | Grok |
