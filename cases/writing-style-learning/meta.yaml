@@ -1,0 +1,79 @@
+schema_version: 1
+id: writing-style-learning
+title: AIの下書きを自分の文体に寄せる
+status: captured
+publication: published
+category: task-delegation
+tags:
+- claude
+- gemini
+- multi-model
+- article
+- style-guide
+- feedback-loop
+summary: 本人が下書きを直した文などから本人だけの文の手本を作り、次の記事を書くGemini 4 Neonに記事の形ごとに渡す。Claudeが本人らしいかを点検し、Neonが直す。
+human_roles:
+- 下書きをふだんどおりに直す
+- 仕組みの案にOKを出す
+ai_roles:
+- 下書きの直す前と後の文を自動で記録する（Claude Code）
+- 本人だけの文を集め、記事の形ごとに原文と癖をまとめる（Claude Code）
+- 記事の形に合う手本を読んで下書きを書く（Gemini 4 Neon）
+- 聞き取りと比べ、消えた失敗談・本音・迷いと、余計なまとめを指摘する（Claude）
+- 指摘された段落だけを直す（Gemini 4 Neon）
+- 直されずに残った割合を記事ごとに出す（Claude Code）
+verification:
+  checked_on: '2027-01-01'
+  confirmed:
+  - 手本3枚（仕組みの紹介・まとめ・レビュー）と、原文が一字も変わっていないかを見る道具が執筆の手順に入ったこと
+  - 同じ依頼文で、手本なしと手本ありの下書きを1本ずつ書かせ、手本ありの方に本人らしさの点検と直しを1回通したこと
+  - 手本だけでは下書きの差が小さく、点検で直した段落には聞き取りにあった本音が戻ったこと（1回の試し。Claudeの見立て）
+  - 手本を月1回更新する定期実行の登録
+  user_reported:
+  - 本人（2027-01-01。要旨）：直した内容を覚えさせたい。記事の内容で当てはまる直しは変わる。仕組みが整ったらこのカタログに残したい
+  unconfirmed:
+  - 定期実行による手本の更新（初回はこれから）
+  - この仕組みを通した記事の公開
+  - 本人が直す量が減るか
+evidence:
+- type: procedure-document
+  description: 非公開の執筆の手順書・手本・道具を、仕組みだけに一般化して記載。手本の文と下書きは掲載しない。
+- type: output-inspection
+  description: 2027-01-01の比べ書きの下書き2本と、点検の指摘を読んで確認。
+outcomes:
+  measured: false
+  notes: 1本の比べ書きだけ。効果は未測定。
+visual:
+  cover: cover.png
+  kind: conceptual-diagram
+  language: ja
+  explanation: null
+  source: cases/writing-style-learning/cover.html
+  explanation_source: null
+  extra:
+  - {image: samples.png, source: cases/writing-style-learning/samples.html}
+links:
+  related_system: ../../systems/article-writing/
+  related_case: ../article-drafting-workflow/
+platforms:
+- Claude Code
+- Gemini
+modes:
+- work
+- scheduled
+deck:
+- area: article
+  role: part
+  order: 30
+  figure: cover.png
+  alt: 本人が直した文を Claude Code が手本に足し、Gemini 4 Neon が次の記事を書き、Claude が本人らしいかを見て、Neon が直し、本人がまた直す図
+  title: 直すほど自分の文体になる
+  when: 記事ごと・月 1 回
+  ai: 直した文を手本にため、次の下書きを頼むときに渡す。本音や失敗談が消えていないかを見て直す
+  me: ふだんどおり直す
+  more:
+    summary: 手本に入れる文
+    items:
+    - 下書きを自分で直した文
+    - 自分で書いた X の投稿
+    - AI を使う前のブログの文
