@@ -2,7 +2,7 @@ schema_version: 1
 kind: system-overview
 id: article-writing
 title: ネタから記事と投稿まで、書くAIと確かめるAIを分ける
-summary: Claude Codeが材料をまとめ、Gemini 4 Neonが書き、Claude Codeが確かめて直す。記事はnoteを基本にし、技術の工夫がある題材はQiitaにも出す。XとThreadsの投稿も同じ分担で書く。
+summary: Claude Codeが材料をまとめ、Gemini 4 Neonが書き、Claudeが中身を確かめ、Neonが直す。記事はnoteを基本にし、技術の工夫がある題材はQiitaにも出す。XとThreadsの投稿は、Neonが書いてClaude Codeが点検する。
 related_cases:
 - article-drafting-workflow
 - writing-style-learning
@@ -30,7 +30,11 @@ nodes:
   source: cases/article-drafting-workflow
   privacy: private
 - id: claude-check
-  role: 材料と照らして直し、読者役に読ませてから本人に渡す
+  role: 記事の中身を4つの役で点検して指摘する。投稿は点検して本人に渡す
+  source: cases/article-drafting-workflow
+  privacy: private
+- id: neon-fix
+  role: 指摘された段落を直す。日本語は別のNeonが点検する（Gemini 4 Neon）
   source: cases/article-drafting-workflow
   privacy: private
 - id: note
@@ -76,11 +80,16 @@ edges:
   flow: information
   evidence: commit-history-confirmed
 - source: claude-check
+  target: neon-fix
+  operation: return-findings
+  flow: information
+  evidence: commit-history-confirmed
+- source: neon-fix
   target: note
   operation: publish-after-approval
   flow: information
   evidence: commit-history-confirmed
-- source: claude-check
+- source: neon-fix
   target: qiita
   operation: publish-after-approval
   flow: information
@@ -96,14 +105,15 @@ edges:
   flow: information
   evidence: output-inspection
 verification:
-  checked_on: '2026-12-29'
+  checked_on: '2027-01-01'
   confirmed:
   - Neonが下書きを書いた記事を、Qiitaに1本、noteに2本公開した（cases/article-drafting-workflow）
+  - 点検と直しを今の分担で通したまとめ記事2本を、2026-12-31にnoteで公開した
   - Neonが書いた記事の告知1本をXとThreadsに公開した（cases/x-post-workflow）
   user_reported:
   - 本人（2026-12-28。要旨）：複数のモデルを使った執筆・背景を渡さないレビュー・Xの投稿の仕組みを、このカタログに足したい
   unconfirmed:
-  - 購入判断ノートから書いた、買った物の記事の公開（下書きまで）
+  - 購入判断ノートから書いた、1つの物のレビュー記事の公開（下書きまで）
   - 効果（執筆時間・読まれ方など）
 evidence:
 - cases/article-drafting-workflow/meta.yaml
@@ -113,9 +123,9 @@ deck:
   role: whole
   order: 10
   figure: cover.png
-  alt: 購入判断ノート・記事ネタ帳・公開カタログの材料を Claude Code がまとめ、Gemini 4 Neon が書き、Claude Code が直して note と Qiita に出す図。X と Threads の投稿も同じ分担で書く
+  alt: 購入判断ノート・記事ネタ帳・公開カタログの材料を Claude Code がまとめ、Gemini 4 Neon が書き、Claude が中身を見て、Neon が直して note と Qiita に出す図。X と Threads の投稿は Claude Code が点検する
   heading: 書く AI と確かめる AI を分ける
-  text: 材料をまとめるのは Claude Code、最初の文を書くのは Gemini 4 Neon、確かめて直すのは Claude Code。記事は note を基本にし、技術の工夫がある題材だけ Qiita にも出す。X と Threads の投稿も同じ分担で書く。最後に本人が直し、OK を出した物だけを出す。
+  text: 材料をまとめるのは Claude Code、最初の文を書くのは Gemini 4 Neon、中身を確かめるのは Claude。記事は、直すのも Neon が受け持つ。記事は note を基本にし、技術の工夫がある題材だけ Qiita にも出す。X と Threads の投稿は、Neon が書いて Claude Code が点検する。最後に本人が直し、OK を出した物だけを出す。
 visual:
   cover: cover.png
   language: ja

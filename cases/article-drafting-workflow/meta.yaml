@@ -15,7 +15,7 @@ tags:
 - interview
 - reader-review
 - style-guide
-summary: Claude Codeが資料を読んで本人に質問し、答えと文章の決まりをまとめて渡し、Gemini 4 Neonが構成と下書きを書く。Claude Codeが直し、背景を知らない読者役のAIが読み、本人が直してOKを出してから公開する。
+summary: Claude Codeが資料を読んで本人に質問し、答えと文章の決まりをまとめて渡し、Gemini 4 Neonが構成と下書きを書く。Claudeが4つの役で中身を、別のNeonが日本語を点検してNeonが直し、本人が直してOKを出してから公開する。
 human_roles:
 - 聞き取りの質問に声で答える
 - 構成にOKを出す
@@ -25,13 +25,16 @@ ai_roles:
 - 元の資料を読んでから質問し、聞き取りの原文を残す（Claude Code）
 - 答え・資料・文章の決まりを1つの依頼にまとめる（Claude Code）
 - 構成と本文の下書きを書く（Gemini 4 Neon）
-- 材料との照らし合わせ、初めて読む人の目での見直し、AIらしい日本語、文章の原則、使わない言い回しの5段で直す（Claude Code）
-- 題と本文だけを渡され、分からない所を挙げる。読めなくなる所があれば、直したあとにもう一度読む（読者役のClaude）
+- 戦略・初めて読む人（題と本文だけを渡す）・事実・本人らしさの4つの役で読み、困る理由を挙げる（別々のClaude）
+- 直す指摘を選ぶ（Claude Code）
+- 書いた会話を知らないまま、日本語だけを見る（別のGemini 4 Neon）
+- 指摘された段落だけを直す。中身は3回、日本語は2回まで（Gemini 4 Neon）
+- 直す前と比べ、意味が変わっていないかを見る（Claude）
 - 図をHTMLで描いてPNGにし、画像を入れて公開する（Claude Code）
 - 本人の直しの差分を文章の原則と辞書に足す（Claude Code）
 - 公開した記事を読み、Xの告知を3案書く（Gemini 4 Neon）
 verification:
-  checked_on: '2026-12-29'
+  checked_on: '2027-01-01'
   confirmed:
   - 非公開の執筆の手順書・スキル・点検の道具があり、上の分担が書かれていることをファイルで確認
   - 構成と下書きをGemini 4 Neonに書かせる決まりは2026-12-26に入ったことをコミット履歴で確認
@@ -40,22 +43,24 @@ verification:
   - 背景を渡さない読者役の点検は、2026-12-28に記事の仕上げの手順へ足したことをコミット履歴で確認
   - 本人の直しを文章の原則と辞書に足したコミットが複数あることを確認
   - 2026-10-23〜10-31に、Claude Codeが1体で書いた記事1本をQiitaで公開し、書き直したことをコミット履歴で確認（前の形）
+  - 2026-12-30に、直すのをClaude CodeからNeonへ、日本語の点検を別のNeonへ替えたことを手順書で確認。2027-01-01に4つ目の役「本人らしさ」を足した
+  - 中身と日本語の点検・直しを通したまとめ記事2本を、2026-12-31にnoteで公開したことをコミット履歴で確認（本人らしさの役を足す前）
   user_reported:
   - 本人（2026-12-28。要旨）：複数のモデルを使った執筆と、背景を渡さない状態でのレビューの仕組みを、このカタログに足したい
   unconfirmed:
-  - 読者役の点検を通した記事の公開（点検は2026-12-28に足したばかり）
+  - 本人らしさの役まで通した記事の公開
   - 執筆時間の短縮、AIらしい文章の減り方、読まれ方などの効果
   - 音声入力に使っている道具
 evidence:
 - type: procedure-document
   description: 非公開の執筆の手順書・仕上げのスキル・読者役の点検の道具を読み、仕組みを一般化して記載。原則や辞書の中身、依頼文、聞き取りの原文は掲載しない。
 - type: commit-history
-  description: 執筆のリポジトリのコミット履歴（2026-10-23〜2026-12-28）。下書き・公開・手順の追加の日付を確認。
+  description: 執筆のリポジトリのコミット履歴（2026-10-23〜2027-01-01）。下書き・公開・手順の追加の日付を確認。
 - type: user-confirmed-conversation
   description: 2026-12-28に本人が、このカタログへの追加を頼んだ（user_reportedは要旨）。
 outcomes:
   measured: false
-  notes: 記事3本の公開まで確認。効果は未測定。
+  notes: 記事5本の公開まで確認。効果は未測定。
 visual:
   cover: cover.png
   kind: conceptual-diagram
@@ -79,13 +84,13 @@ deck:
   role: part
   order: 10
   figure: cover.png
-  alt: 本人が声で答え、Claude Code が材料をまとめ、Gemini 4 Neon が下書きを書き、Claude Code が直し、本人が読んで直して note に出す図
+  alt: 本人が声で答え、Claude Code が材料をまとめ、Gemini 4 Neon が下書きを書き、別の Claude が中身を見て指摘し、Neon が直し、本人が読んで直して公開する図
   title: 書く AI と確かめる AI を分ける
   when: 記事ごと
-  ai: Claude Code が質問して材料と決まりをまとめ、Gemini 4 Neon が構成と下書きを書く。Claude Code が材料と照らして事実と日本語を直す
+  ai: Claude Code が質問して材料と決まりをまとめ、Gemini 4 Neon が構成と下書きを書く。Claude が 4 つの役で中身を、別の Neon が日本語を見て、Neon が直す
   me: 声で答える。構成に OK を出す。下書きを読んで直し、公開の OK を出す
   flow: flow.png
-  flow_alt: Claude Code の質問と本人の答え、Gemini 4 Neon の構成と下書き、Claude Code の 5 段の直し、最大 2 回の読者役の点検、OK が出るまで続く本人の直しを経て公開し、直しを文章の原則に足して告知を出す流れ
+  flow_alt: Claude Code の質問と本人の答え、Gemini 4 Neon の構成と下書き、4 つの役の Claude の点検と Neon の直し、別の Neon の日本語の点検と Neon の直し、Claude の意味の見比べ、OK が出るまで続く本人の直しを経て公開し、直しを文章の原則に足して告知を出す流れ
   more:
     summary: 下書きを頼むときに渡す物
     items:
@@ -96,8 +101,8 @@ deck:
   role: part
   order: 20
   figure: reader.png
-  alt: Claude Code が題と本文だけを渡し、背景を知らない読者役の Claude が分からない所を挙げ、Claude Code が説明を書き足して本人に渡す図
+  alt: Claude Code が題と本文だけを渡し、背景を知らない読者役の Claude が分からない所を挙げ、Gemini 4 Neon が説明を書き足して本人に渡す図
   title: 何も知らない読者役に読ませる
   when: 本人に見せる前
-  ai: いきさつを渡されていない別の Claude が、題と本文だけを読んで、説明が抜けている所を挙げる。Claude Code が書き足す
+  ai: いきさつを渡されていない別の Claude が、題と本文だけを読んで、説明が抜けている所を挙げる。Gemini 4 Neon が書き足す
   me: 説明の抜けを直した原稿を読む

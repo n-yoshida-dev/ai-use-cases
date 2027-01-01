@@ -10,18 +10,19 @@
   <script defer src="../../scripts/figkit-html/figkit.js"></script>
 </head>
 <body>
-  <main class="map" style="column-gap: 110px; row-gap: 30px" aria-label="購入判断ノート・記事ネタ帳・公開カタログをもとに Claude Code が材料をまとめ、Gemini 4 Neon が書き、Claude Code が直して note と Qiita に出す。X と Threads の投稿も同じ分担で書く">
+  <main class="map" style="column-gap: 110px; row-gap: 30px" aria-label="購入判断ノート・記事ネタ帳・公開カタログをもとに Claude Code が材料をまとめ、Gemini 4 Neon が書き、Claude が中身を見て、Neon が直して note と Qiita に出す。X と Threads の投稿は Claude Code が点検する">
     <div class="row-name" style="grid-area: 1 / 1 / 4; align-self: center">記事</div>
     <div style="grid-area: 1 / 2" data-logo="notion" data-to="w1|判断の記録">購入判断ノート</div>
     <div style="grid-area: 2 / 2" data-logo="notion" data-to="w1|題材">記事ネタ帳</div>
     <div style="grid-area: 3 / 2" data-logo="github" data-to="w1|活用事例">ai-use-cases</div>
     <div id="w1" style="grid-area: 2 / 3" data-logo="claude" data-verb="材料をまとめる" data-to="g1|依頼">Claude Code</div>
     <div id="g1" style="grid-area: 2 / 4" data-logo="gemini" data-verb="書く" data-to="c1|下書き">Gemini 4 Neon</div>
-    <div id="c1" style="grid-area: 2 / 5" data-logo="claude" data-verb="確かめて直す" data-to="n1|記事;q1|技術の記事">Claude Code</div>
-    <div id="n1" style="grid-area: 1 / 6" data-logo="note">note</div>
-    <div id="q1" style="grid-area: 3 / 6" data-logo="qiita">Qiita</div>
+    <div id="c1" style="grid-area: 2 / 5" data-logo="claude" data-verb="中身を見る" data-to="g3|指摘">Claude</div>
+    <div id="g3" style="grid-area: 2 / 6" data-logo="gemini" data-verb="直す" data-to="n1|記事;q1|技術の記事">Gemini 4 Neon</div>
+    <div id="n1" style="grid-area: 1 / 7" data-logo="note">note</div>
+    <div id="q1" style="grid-area: 3 / 7" data-logo="qiita">Qiita</div>
 
-    <hr style="grid-row: 4; grid-column: 1 / 7">
+    <hr style="grid-row: 4; grid-column: 1 / 8">
 
     <div class="row-name" style="grid-area: 5 / 1; align-self: center">投稿</div>
     <div style="grid-area: 5 / 2" data-icon="folder" data-to="w2|材料">記事・メモ</div>
