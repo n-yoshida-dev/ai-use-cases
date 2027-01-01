@@ -14,6 +14,6 @@
 
 Neonが下書きを書いた記事は、Qiitaに1本、noteに2本公開した。買った物の記事は下書きまでで、効果は未測定。
 
-関連する個別ケース：[聞き取りから記事を書き、公開まで](../../cases/article-drafting-workflow/) ／ [Xの投稿を書く](../../cases/x-post-workflow/) ／ [商品比較の判断](../../cases/shopping-decision-notes/)
+関連する個別ケース：[聞き取りから記事を書き、公開まで](../../cases/article-drafting-workflow/) ／ [自分の文体に寄せる](../../cases/writing-style-learning/) ／ [Xの投稿を書く](../../cases/x-post-workflow/) ／ [商品比較の判断](../../cases/shopping-decision-notes/)
 
 [全体構成一覧](../README.md) ／ [トップ](../../README.md)

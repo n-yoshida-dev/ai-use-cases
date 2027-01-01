@@ -5,6 +5,7 @@ title: ネタから記事と投稿まで、書くAIと確かめるAIを分ける
 summary: Claude Codeが材料をまとめ、Gemini 4 Neonが書き、Claude Codeが確かめて直す。記事はnoteを基本にし、技術の工夫がある題材はQiitaにも出す。XとThreadsの投稿も同じ分担で書く。
 related_cases:
 - article-drafting-workflow
+- writing-style-learning
 - x-post-workflow
 - shopping-decision-notes
 nodes:

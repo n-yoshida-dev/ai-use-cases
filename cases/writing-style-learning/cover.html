@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>AIの下書きを自分の文体に寄せる</title>
+  <!-- リポジトリのルートで再生成
+    python scripts/render_figure.py cases/writing-style-learning/cover.html cases/writing-style-learning/cover.png
+  -->
+  <link rel="stylesheet" href="../../scripts/figkit-html/figkit.css">
+  <script defer src="../../scripts/figkit-html/figkit.js"></script>
+</head>
+<body>
+  <main class="cover" aria-label="本人が直した文を Claude Code が手本に足し、Gemini 4 Neon が手本を読んで次の下書きを書き、Claude が本人らしさを見て、Neon が直し、本人がまた直す">
+    <div class="chain">
+      <div data-icon="person" data-verb="下書きを直す" data-out="直し">本人</div>
+      <div data-logo="claude" data-verb="手本に足す" data-out="手本">Claude Code</div>
+      <div data-logo="gemini" data-verb="次の記事を書く" data-out="下書き">Gemini 4 Neon</div>
+      <div data-logo="claude" data-verb="本人らしいか見る" data-out="指摘">Claude</div>
+      <div data-logo="gemini" data-verb="指摘を直す" data-out="原稿">Gemini 4 Neon</div>
+      <div data-icon="person" data-verb="また直す">本人</div>
+    </div>
+  </main>
+</body>
+</html>

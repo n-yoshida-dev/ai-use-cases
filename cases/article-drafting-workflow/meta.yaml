@@ -68,7 +68,7 @@ visual:
   - {image: voice.png, source: cases/article-drafting-workflow/voice.html}
 links:
   related_system: ../../systems/article-writing/
-  related_case: ../x-post-workflow/
+  related_case: ../writing-style-learning/
 platforms:
 - Claude Code
 - Gemini
@@ -101,12 +101,3 @@ deck:
   when: 本人に見せる前
   ai: いきさつを渡されていない別の Claude が、題と本文だけを読んで、説明が抜けている所を挙げる。Claude Code が書き足す
   me: 説明の抜けを直した原稿を読む
-- area: article
-  role: part
-  order: 30
-  figure: voice.png
-  alt: 本人の直しの差分を Claude Code が文章の原則と NG 辞書に足し、Gemini 4 Neon が次の下書きでそれを読む図
-  title: 直すほど自分の文体になる
-  when: 直したとき
-  ai: 直す前と後の差分から「なぜ直したか」を文章の原則と NG 辞書に足す。次の下書きを頼むときに渡す
-  me: ふだんどおり直す
