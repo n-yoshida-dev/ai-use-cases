@@ -13,7 +13,7 @@
 
 | 欲しい物から購入まで | 記事のネタから投稿まで |
 | --- | --- |
-| [![ChatGPTが調べて比べた欲しい物をNotionに登録し、Claude Codeが買う月を計画画面に出し、ChatGPTのメルカリプラグインがお買い得を提案する図](shopping-plan/cover.png)](shopping-plan/) | [![材料をClaude Codeがまとめ、Gemini 4 Neonが書き、Claude Codeが直して、記事をnoteとQiitaに、投稿をXとThreadsに出す図](article-writing/cover.png)](article-writing/) |
+| [![ChatGPTが調べて比べた欲しい物をNotionに登録し、Claude Codeが買う月を計画画面に出し、ChatGPTのメルカリプラグインがお買い得を提案する図](shopping-plan/cover.png)](shopping-plan/) | [![材料をClaude Codeがまとめ、Gemini 4 Neonが書き、Claudeが中身を見て、Neonが直して、記事をnoteとQiitaに、投稿をXとThreadsに出す図](article-writing/cover.png)](article-writing/) |
 | [欲しい物 → Notion → 点数・値段・セール → 買う月](shopping-plan/) | [ネタ → 書くAI → 確かめるAI → note・Qiita・X](article-writing/) |
 
 矢印は情報・判断の流れです。すべての処理が自動で連続実行されることを意味しません。確認範囲と未確認の連携は各ページとmeta.yamlに記載しています。

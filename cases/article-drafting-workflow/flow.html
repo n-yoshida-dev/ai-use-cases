@@ -10,7 +10,7 @@
   <script defer src="../../scripts/figkit-html/figkit.js"></script>
 </head>
 <body>
-  <main class="flow steps" aria-label="Claude Code が質問と材料集めをし、Gemini 4 Neon が構成と下書きを書く。Claude Code が 5 段で直し、背景を知らない読者役が読む。本人の OK が出るまで直しを往復し、公開のあとに直しを文章の原則に足して、告知を書く">
+  <main class="flow steps" aria-label="Claude Code が質問と材料集めをし、Gemini 4 Neon が構成と下書きを書く。別々の Claude が 4 つの役で中身を読んで Neon が直し、別の Neon が日本語を見て Neon が直す。Claude が意味の変わった所を確かめる。本人の OK が出るまで直しを往復し、公開のあとに直しを文章の原則に足して、告知を書く">
     <section data-out="質問">
       <h2 data-logo="claude">Claude Code</h2>
       <div class="action"><div>題材の資料を読み、足りないことを聞く</div></div>
@@ -38,26 +38,38 @@
 
     <section data-out="下書き">
       <h2 data-logo="gemini">Gemini 4 Neon</h2>
-      <div class="action"><div>本文の下書きを書く</div></div>
+      <div class="action"><div>本文の下書きを書く<small>書いたままの版を残し、あとで直しと比べる</small></div></div>
     </section>
 
-    <section data-out="題と本文だけ">
-      <h2 data-logo="claude">Claude Code</h2>
-      <div class="action"><div>書いたままの版を残す<small>あとで、どこを直したかを比べるため</small></div></div>
-      <div class="action"><div>材料と 1 文ずつ照らし、事実の違いを直す</div></div>
-      <div class="action"><div>初めて読む人の目で見直す<small>抽象的な所・訳したような言い方・長い説明・要らない話</small></div></div>
-      <div class="action"><div>AI らしい日本語を直す<small>文章を直すスキル yomiyasu を 1 回だけ通す</small></div></div>
-      <div class="action"><div>本人の文章の原則に合わせる</div></div>
-      <div class="action"><div>使わない言い回しを、機械で見つけて直す<small>textlint と NG 辞書</small></div></div>
+    <section data-out="指摘">
+      <h2 data-logo="claude">別々の Claude</h2>
+      <div class="action"><div>4 つの役で、同時に読む<small>互いの答えは知らない</small></div></div>
+      <div class="lanes">
+        <div class="lane" data-to="fix"><div class="case"><strong>戦略</strong><span>届けたい相手の<br>役に立つか</span></div></div>
+        <div class="lane" data-to="fix"><div class="case"><strong>初めて読む人</strong><span>題と本文だけで<br>分かるか</span></div></div>
+        <div class="lane" data-to="fix"><div class="case"><strong>事実</strong><span>材料と違う話は<br>ないか</span></div></div>
+        <div class="lane" data-to="fix"><div class="case"><strong>本人らしさ</strong><span>本音や失敗談が<br>消えていないか</span></div></div>
+      </div>
+    </section>
+
+    <section data-out="中身の直った原稿">
+      <h2 data-logo="gemini">Gemini 4 Neon</h2>
+      <div class="action" id="fix"><div>Claude Code が選んだ指摘の段落だけを直す<small>直したら、もう一度読ませる（直しは 3 回まで）</small></div></div>
+    </section>
+
+    <section data-out="日本語の指摘">
+      <h2 data-logo="gemini">書いた会話を知らない別の Neon</h2>
+      <div class="action"><div>日本語だけを見る<small>本人の文章の決まりと、textlint・NG 辞書の結果を使う</small></div></div>
+    </section>
+
+    <section data-out="日本語の直った原稿">
+      <h2 data-logo="gemini">Gemini 4 Neon</h2>
+      <div class="action"><div>指摘された段落だけを直す<small>直したら、もう一度見せる（直しは 2 回まで）</small></div></div>
     </section>
 
     <section data-out="点検の済んだ原稿">
-      <h2 data-logo="claude">読者役の Claude</h2>
-      <div class="action"><div>背景を知らないまま読み、分からない所を挙げる</div></div>
-      <div class="lanes">
-        <div class="lane" data-to="show"><div class="case"><strong>読めなくなる所がある</strong><span>直して、もう一度読ませる<br>（全部で 2 回まで）</span></div></div>
-        <div class="lane" data-to="show"><div class="case"><strong>無い</strong><span>そのまま進む</span></div></div>
-      </div>
+      <h2 data-logo="claude">Claude</h2>
+      <div class="action"><div>直す前と比べ、意味が変わっていないかを見る</div></div>
     </section>
 
     <section data-out="原稿">
@@ -69,7 +81,7 @@
       <h2 data-icon="person">本人</h2>
       <div class="action"><div>画面で文を直すか、会話で指摘する</div></div>
       <div class="lanes">
-        <div class="lane"><div class="case" data-tone="gray"><strong>直す所がある</strong><span>Claude Code が直して点検し、<br>また画面に出す</span></div></div>
+        <div class="lane"><div class="case" data-tone="gray"><strong>直す所がある</strong><span>Gemini 4 Neon が直し、<br>また画面に出す</span></div></div>
         <div class="lane" data-to="pub"><div class="case"><strong>OK</strong><span>公開に進む</span></div></div>
       </div>
     </section>
@@ -77,7 +89,7 @@
     <section data-out="公開した記事">
       <h2 data-logo="claude">Claude Code</h2>
       <div class="action" id="pub"><div>画像を入れて公開する<small>note が基本。技術の工夫がある記事は、切り口を変えて Qiita にも</small></div></div>
-      <div class="action"><div>本人の直しを、文章の原則と NG 辞書に足す<small>次の記事で、Gemini 4 Neon に渡す</small></div></div>
+      <div class="action"><div>本人の直しを、文章の原則・NG 辞書・手本に足す<small>次の記事で、Gemini 4 Neon に渡す</small></div></div>
     </section>
 
     <section data-out="告知の案">
